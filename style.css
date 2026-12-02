@@ -1,0 +1,23 @@
+:root {
+    --bg: #16132B;
+    --text: #F2F0F5;
+    --survivor: #FF4F8B;
+    --defector: #5CE1E6;
+    --panel: #0D0B1C;
+    --light: #ECEAF0;
+    --muted: #C9C4DB;
+
+}
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font-family: 'Inter', sans-serif;
+
+}
+h1 {
+  font-family: 'Anton', sans-serif;
+}
+.accent{
+    color: var(--survivor);
+}
