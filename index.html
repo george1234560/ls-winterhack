@@ -3,13 +3,193 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>LS WINTER HACK</title>
+<meta name="robots" content="noindex">
+<title>LS Winter Hack</title>
+<!-- it was supposed to be an evil AI -->
+<meta name="description" content="LS Winter Hack, 19-20 Jan 2027 at La Salle Campus Barcelona. What if Barcelona lost power for 72 hours? Two days to build what the city would need.">
+<meta name="theme-color" content="#0E0C1D">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&family=VT323&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
-<h1>LS WINTER <span class="accent">HACK</span></h1>
+
+<a class="skip" href="#brief">Skip to content</a>
+
+<header class="nav">
+  <a class="logo" href="#top">LS WINTER HACK</a>
+  <nav class="nav-links" aria-label="Sections">
+    <a href="#brief">The brief</a>
+    <a href="#how">How it works</a>
+    <a href="#schedule">Schedule</a>
+    <a href="#faq">FAQ</a>
+  </nav>
+  <a class="btn btn-small" href="#signup">Sign up</a>
+</header>
+
+<main>
+
+  <!-- HERO: a city with the lights out. Move the mouse to look around. -->
+  <section class="hero" id="top">
+    <div class="scene" aria-hidden="true">
+      <div class="stars" id="stars"></div>
+      <div class="snow" id="snow"></div>
+      <div class="city" id="heroCity"></div>
+      <div class="ground"></div>
+    </div>
+    <div class="torch" aria-hidden="true"></div>
+
+    <div class="hero-content">
+      <p class="presents">La Salle AI Club presents</p>
+      <h1 class="title">LS Winter <span class="accent">Hack</span></h1>
+      <p class="tagline">What if Barcelona lost power for 72 hours?</p>
+      <p class="lead">Two days to build what the city would need. Team up, pick a problem a long blackout would cause and make something that helps.</p>
+      <ul class="facts">
+        <li>19–20 Jan 2027</li>
+        <li>La Salle Campus Barcelona</li>
+        <li>Open to all URL students</li>
+        <li>In English</li>
+      </ul>
+      <div class="actions">
+        <a class="btn" href="#signup">Sign up</a>
+        <a class="btn btn-ghost" href="#brief">Read the brief</a>
+      </div>
+      <p class="countdown" id="countdown">Starts on 19 January.</p>
+    </div>
+
+    <p class="look-hint" aria-hidden="true">Move your mouse to look around</p>
+  </section>
+
+  <!-- THE BRIEF -->
+  <section class="section" id="brief">
+    <div class="wrap">
+      <div class="memory">
+        <p class="memory-date">28.04.2025</p>
+        <p class="body-lg">Remember it? At midday, Spain and Portugal went dark. Metros stopped, phones lost signal and people did their shopping by phone torchlight. Most of the country had power back by the next morning.</p>
+      </div>
+
+      <h2 class="big-statement">Now make it 72 hours.</h2>
+      <p class="body-lg">That's the brief for LS Winter Hack. The blackout is made up. The problems are real. Pick one and build something that helps: an app, a model, a device or a plan. You can use any tools you like, AI included.</p>
+
+      <div class="areas">
+        <article class="area">
+          <h3>Power</h3>
+          <p>Who gets the electricity that's left? Predict, route or share energy in a city running on generators and batteries.</p>
+        </article>
+        <article class="area">
+          <h3>Signal</h3>
+          <p>Phones are dying and the network is patchy. Keep people informed and in touch when nothing is online.</p>
+        </article>
+        <article class="area">
+          <h3>Care</h3>
+          <p>Medicine that needs a fridge, people stuck at home, flats with no heating. Work out who needs help first.</p>
+        </article>
+        <article class="area">
+          <h3>Supplies</h3>
+          <p>Water, food and fuel have to get to the right places. Plan it without live data.</p>
+        </article>
+      </div>
+      <p class="note">These are example areas. The final challenges are announced at kickoff.</p>
+    </div>
+  </section>
+
+  <!-- HOW IT WORKS -->
+  <section class="section section-dark" id="how">
+    <div class="wrap">
+      <h2>How it works</h2>
+      <ol class="steps">
+        <li>
+          <p class="step-when">Day 1, morning</p>
+          <h3>Team up</h3>
+          <p>Come with a team or find one at check-in. [TEAM SIZE]</p>
+        </li>
+        <li>
+          <p class="step-when">Day 1 to day 2</p>
+          <h3>Build</h3>
+          <p>Pick a problem and build it. Mentors are around to help when you get stuck.</p>
+        </li>
+        <li>
+          <p class="step-when">Day 2, afternoon</p>
+          <h3>Pitch</h3>
+          <p>Show the judges what you built and why it helps.</p>
+        </li>
+      </ol>
+    </div>
+  </section>
+
+  <!-- SCHEDULE + WHAT YOU GET -->
+  <section class="section" id="schedule">
+    <div class="wrap two-col">
+      <div>
+        <h2>Schedule</h2>
+        <div class="days">
+          <div class="day">
+            <h3>Tue 19 Jan</h3>
+            <ul class="timeline">
+              <li><span>[TIME]</span>Check-in and breakfast</li>
+              <li><span>[TIME]</span>Kickoff and challenges</li>
+              <li><span>[TIME]</span>Building starts</li>
+              <li><span>[TIME]</span>Dinner</li>
+            </ul>
+          </div>
+          <div class="day">
+            <h3>Wed 20 Jan</h3>
+            <ul class="timeline">
+              <li><span>[TIME]</span>Breakfast</li>
+              <li><span>[TIME]</span>Submissions close</li>
+              <li><span>[TIME]</span>Pitches</li>
+              <li><span>[TIME]</span>Awards and closing</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+      <div>
+        <h2>What you get</h2>
+        <dl class="perks">
+          <div><dt>Free food</dt><dd>Both days.</dd></div>
+          <div><dt>Red Bull</dt><dd>For the long hours.</dd></div>
+          <div><dt>Prizes</dt><dd>[PRIZE POOL]</dd></div>
+          <div><dt>Mentors</dt><dd>People who know their stuff, there to help you.</dd></div>
+        </dl>
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section class="section section-dark" id="faq">
+    <div class="wrap narrow">
+      <h2>Questions</h2>
+      <details><summary>Who can join?</summary><p>Any Universitat Ramon Llull student, from any degree.</p></details>
+      <details><summary>Do I need to know AI or code well?</summary><p>No. AI tools are welcome but not required, and teams need people who design and plan as much as people who code. First hackathon? You're welcome here.</p></details>
+      <details><summary>Do I need a team?</summary><p>[TEAM SIZE AND SOLO SIGN-UP POLICY]</p></details>
+      <details><summary>Does it cost anything?</summary><p>[ENTRY FEE]</p></details>
+      <details><summary>What language is it in?</summary><p>English, from kickoff to pitches.</p></details>
+      <details><summary>What should I bring?</summary><p>[LAPTOP, CHARGER, ID]</p></details>
+      <details><summary>Is the blackout real?</summary><p>No. It's the made-up scenario the challenges are based on. Nothing will actually be switched off.</p></details>
+      <details><summary>I want to be a mentor. How?</summary><p>Use the same sign-up form and choose "Mentor" at the start.</p></details>
+    </div>
+  </section>
+
+  <!-- SIGN UP: the windows light up as you scroll down to here -->
+  <section class="signup" id="signup">
+    <div class="wrap signup-content">
+      <h2 class="signup-title">Bring the lights back.</h2>
+      <p class="body-lg">Sign-up takes about a minute. Hackers and mentors use the same form. Sign-ups close [DEADLINE].</p>
+      <div class="actions">
+        <a class="btn btn-big" href="https://forms.cloud.microsoft/Pages/ResponsePage.aspx?id=5bYkbkkwaESud6MIupczH_B8YT09OMxKnnTwgH8eLypUMkxNTkZUQ05QVk4wQUNXQUFQTzhDS0JWNi4u" target="_blank" rel="noopener">Sign up now</a>
+      </div>
+    </div>
+    <div class="city city-lit" id="footerCity" aria-hidden="true"></div>
+  </section>
+
+</main>
+
+<footer class="footer">
+  <span>Run by the La Salle AI Club · La Salle Campus Barcelona · With Red Bull</span>
+  <span>[CONTACT EMAIL] · [INSTAGRAM] · <a href="[PRIVACY NOTE LINK]">Privacy</a></span>
+</footer>
+
+<script src="script.js"></script>
 </body>
 </html>
