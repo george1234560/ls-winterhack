@@ -1,231 +1,211 @@
-// La Salle AI Club
-// Every flame on the page is drawn from the same 16x16 pixel logo.
+// AI Club
+// Sparky is the full flame icon (icon 2c). It is built from the official path data in
+// brand/.../icon/svg/ai-club-icon-2c-pink.svg, copied below unchanged except for one thing:
+// the two eye pixels are taken out of the path and drawn separately, so they can move and blink.
+// Accessories and z's are separate overlays drawn on top. Only brandbook colours.
 
 const still = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+const SVGNS = 'http://www.w3.org/2000/svg';
 
-/* ================= pixel flame renderer ================= */
+/* ================= official icon data (16 x 16 grid) ================= */
 
-const COLORS = { pink: '#FF4F8B', ember: '#FFB547', sky: '#5CE1E6', lilac: '#B69CFF', snow: '#F2F0F5', lime: '#C6F36B' };
-const CREAM = '#F2F0F5', EMBER = '#FFB547', LILAC = '#B69CFF', EMPTY = '#221E42';
+const ICON = 'M2 0h12v1h-12zM1 1h7v1h-7zM9 1h6v1h-6zM0 2h8v1h-8zM10 2h6v1h-6zM0 3h7v1h-7zM10 3h2v1h-2zM13 3h3v1h-3zM0 4h7v1h-7zM10 4h1v1h-1zM13 4h3v1h-3zM0 5h3v1h-3zM4 5h2v1h-2zM13 5h3v1h-3zM0 6h3v1h-3zM5 6h1v1h-1zM13 6h3v1h-3zM0 7h3v1h-3zM14 7h2v1h-2zM0 8h2v1h-2zM14 8h2v1h-2zM0 9h2v1h-2zM14 9h2v1h-2zM0 10h2v1h-2zM5 10h1v1h-1zM10 10h1v1h-1zM14 10h2v1h-2zM0 11h2v1h-2zM5 11h1v1h-1zM10 11h1v1h-1zM14 11h2v1h-2zM0 12h3v1h-3zM13 12h3v1h-3zM0 13h4v1h-4zM12 13h4v1h-4zM1 14h14v1h-14zM2 15h12v1h-12z';
+// same path without the eye pixels
+const ICON_NO_EYES = ICON.replace('M5 10h1v1h-1zM10 10h1v1h-1z', '').replace('M5 11h1v1h-1zM10 11h1v1h-1z', '');
 
-// # = body colour, . = the flame (dark). Rows 7 to 15 never change.
-const BODY = [
-  '###..........###',
-  '##............##',
-  '##............##',
-  '##............##',
-  '##............##',
-  '###..........###',
-  '####........####',
-  '.##############.',
-  '..############..'
-];
-const TOPS = [
-  ['..############..', '.#######.######.', '########..######', '#######...##.###', '#######...#..###', '###.##.......###', '###..#.......###'],
-  ['..############..', '.######.#######.', '#######..#######', '######...#.#####', '######...#..####', '###.#........###', '###..........###'],
-  ['..############..', '.########.#####.', '########...#####', '########...#.###', '#######....#.###', '###.##.......###', '###..#.......###']
-];
-const FLICKER = [0, 1, 0, 2];
+// eyes: [x, y, w, h] relative to each eye's anchor (the official eye pixels)
+const EYES = {
+  open: { at: [[5, 10], [10, 10]], px: [[0, 0, 1, 2]] },
+  closed: { at: [[5, 10], [10, 10]], px: [[-1, 1, 3, 1]] }
+};
 
-// accessories, in a 20x20 grid where the flame sits at x 2, y 3
-function extraCells(extra, eye) {
-  const c = [];
-  const row = function (y, x1, x2, col) { for (let x = x1; x <= x2; x++) c.push([x, y, col]); };
-  if (extra === 'cap') {
-    row(0, 7, 12, CREAM); row(1, 5, 14, CREAM); row(2, 4, 15, CREAM); row(3, 4, 15, CREAM); row(3, 0, 3, CREAM);
-  } else if (extra === 'beanie') {
-    row(0, 9, 10, CREAM); row(1, 6, 13, LILAC); row(2, 5, 14, LILAC); row(3, 4, 15, LILAC); row(4, 3, 16, CREAM);
-  } else if (extra === 'headphones') {
-    row(1, 5, 14, CREAM); c.push([3, 2, CREAM], [4, 2, CREAM], [15, 2, CREAM], [16, 2, CREAM]);
-    for (let y = 3; y <= 8; y++) c.push([2, y, CREAM], [17, y, CREAM]);
-    for (let y = 9; y <= 14; y++) { row(y, 0, 2, CREAM); row(y, 17, 19, CREAM); }
-  } else if (extra === 'glasses') {
-    const dx = eye.x;
-    [7, 12].forEach(function (ex) {
-      const x = ex + dx;
-      row(12, x - 1, x + 1, CREAM); row(15, x - 1, x + 1, CREAM);
-      c.push([x - 1, 13, CREAM], [x - 1, 14, CREAM], [x + 1, 13, CREAM], [x + 1, 14, CREAM]);
-    });
-    row(13, 9 + dx, 10 + dx, CREAM); row(13, 4 + dx, 5 + dx, CREAM); row(13, 14 + dx, 15 + dx, CREAM);
-  } else if (extra === 'antenna') {
-    row(0, 9, 10, EMBER); row(1, 9, 10, EMBER); c.push([9, 2, CREAM]);
-  }
-  return c;
+// room around the icon for accessories (keeps more than the 2-pixel clear space)
+const VIEWBOX = '-3 -6 22 24';
+
+/* ================= colours (brandbook only) ================= */
+
+const C = { night: '#141216', surface: '#1F1B22', cream: '#F3EEE7', pink: '#F2709C', deep: '#B83A66', sage: '#C5D3BD' };
+const BODY_COLOR = { pink: C.pink, 'deep-pink': C.deep, cream: C.cream, sage: C.sage };
+// accessory colours that stay visible on each body: a = main, b = detail
+const ACC_COLOR = {
+  pink: { a: C.cream, b: C.sage },
+  'deep-pink': { a: C.night, b: C.pink },
+  cream: { a: C.pink, b: C.sage },
+  sage: { a: C.cream, b: C.pink }
+};
+
+/* ================= accessories: pixel overlays in the icon's 16 x 16 grid ================= */
+
+const ACC = {
+  none: [],
+  glasses: [
+    ['a', 3, 8, 5, 1], ['a', 3, 12, 5, 1], ['a', 3, 9, 1, 3], ['a', 7, 9, 1, 3],
+    ['a', 8, 8, 5, 1], ['a', 8, 12, 5, 1], ['a', 8, 9, 1, 3], ['a', 12, 9, 1, 3],
+    ['a', 1, 9, 2, 1], ['a', 13, 9, 2, 1]
+  ],
+  headphones: [
+    ['a', 3, -2, 10, 1], ['a', 2, -1, 1, 1], ['a', 13, -1, 1, 1], ['a', 1, 0, 1, 5], ['a', 14, 0, 1, 5],
+    ['a', -2, 5, 3, 6], ['a', 15, 5, 3, 6], ['b', -1, 6, 1, 4], ['b', 16, 6, 1, 4]
+  ],
+  cap: [
+    ['a', 3, -3, 10, 1], ['a', 2, -2, 12, 2], ['a', 2, 0, 16, 1], ['b', 7, -4, 2, 1]
+  ],
+  beanie: [
+    ['b', 4, -4, 8, 1], ['b', 3, -3, 10, 2], ['a', 2, -1, 12, 2], ['a', 7, -6, 2, 2]
+  ],
+  antenna: [
+    ['a', 12, -3, 1, 3], ['b', 11, -5, 3, 2]
+  ]
+};
+
+// a "Z", 3 x 3 pixels
+const ZPX = [[0, 0, 3, 1], [1, 1, 1, 1], [0, 2, 3, 1]];
+
+/* ================= renderer ================= */
+
+function el(name, attrs) {
+  const n = document.createElementNS(SVGNS, name);
+  for (const k in attrs) n.setAttribute(k, attrs[k]);
+  return n;
+}
+function rects(group, list, fill) {
+  list.forEach(function (r) { group.appendChild(el('rect', { x: r[0], y: r[1], width: r[2], height: r[3], fill: fill })); });
 }
 
-/* A scene is one canvas with a grid of cells.
-   opts: cols, rows, ox, oy (where the flame sits), color, extra, eyes ('open' | 'closed'),
-         lookX/lookY (fixed gaze) or follow: true (looks at the pointer), flicker: true, paint (extra drawing) */
-const scenes = [];
+const sparkies = [];
 
-function makeScene(canvas, opts) {
-  const s = Object.assign({ cols: 16, rows: 16, ox: 0, oy: 0, color: COLORS.pink, extra: 'none', eyes: 'open',
-    lookX: 0, lookY: 0, follow: false, flicker: false, frame: 0, blink: false, visible: true, t: 0 }, opts);
-  s.canvas = canvas; s.ctx = canvas.getContext('2d');
-  scenes.push(s);
-  fit(s); draw(s);
+function makeSparky(box) {
+  const pose = box.dataset.pose || 'rest';
+  const s = {
+    box: box, pose: pose,
+    color: box.dataset.color || 'pink',
+    extra: box.dataset.extra || 'none',
+    eyes: pose === 'sleep' ? 'closed' : 'open',
+    dx: 0, dy: 0, blink: false, visible: true
+  };
+  const svg = el('svg', { viewBox: VIEWBOX, 'shape-rendering': 'crispEdges', 'aria-hidden': 'true', overflow: 'visible', class: 'sparky-svg' });
+  s.body = el('path', { d: ICON_NO_EYES });
+  s.eyeGroup = el('g', {});
+  s.acc = el('g', {});
+  svg.append(s.body, s.eyeGroup, s.acc);
+  if (pose === 'sleep') {
+    const z = el('g', { class: 'zs' });
+    [[15, -3, 0], [17, -7, 1]].forEach(function (p) {
+      const g = el('g', { transform: 'translate(' + p[0] + ' ' + p[1] + ')' });
+      const inner = el('g', { class: 'z z' + p[2] });
+      rects(inner, ZPX, C.cream);
+      g.appendChild(inner);
+      z.appendChild(g);
+    });
+    svg.appendChild(z);
+  }
+  s.svg = svg;
+  box.replaceChildren(svg);
+  sparkies.push(s);
+  paint(s);
   return s;
 }
 
-function fit(s) {
-  const r = s.canvas.getBoundingClientRect();
-  const dpr = window.devicePixelRatio || 1;
-  const w = Math.round(r.width * dpr), h = Math.round(w * s.rows / s.cols);
-  if (w > 0 && (s.canvas.width !== w || s.canvas.height !== h)) { s.canvas.width = w; s.canvas.height = h; }
-}
-
-function draw(s) {
-  const ctx = s.ctx, cell = s.canvas.width / s.cols, gap = cell < 9 ? 0 : Math.max(1, Math.round(cell * 0.08));
-  const px = function (x, y, col, alpha) {
-    ctx.globalAlpha = alpha == null ? 1 : alpha;
-    ctx.fillStyle = col;
-    ctx.fillRect(Math.round(x * cell) + gap / 2, Math.round(y * cell) + gap / 2, Math.ceil(cell) - gap, Math.ceil(cell) - gap);
-    ctx.globalAlpha = 1;
-  };
-  ctx.clearRect(0, 0, s.canvas.width, s.canvas.height);
-  if (s.paintBehind) s.paintBehind(px, s);
-
-  const rows = TOPS[FLICKER[s.frame % FLICKER.length]].concat(BODY);
-  for (let y = 0; y < 16; y++) {
-    for (let x = 0; x < 16; x++) {
-      const on = rows[y][x] === '#';
-      if (!on && (x < 2 || x > 13) && (y === 0 || y === 15 || ((y === 1 || y === 14) && (x === 0 || x === 15)))) continue;
-      px(s.ox + x, s.oy + y, on ? s.color : EMPTY);
-    }
-  }
-  // eyes
-  const lx = s.lookX, ly = s.lookY;
-  [5, 10].forEach(function (ex) {
-    const x = s.ox + ex + lx, y = s.oy + 10 + ly;
-    if (s.eyes === 'closed') { px(x - (ex === 5 ? 1 : 0), y + 1, s.color); px(x + (ex === 5 ? 0 : 1), y + 1, s.color); }
-    else { if (!s.blink) px(x, y, s.color); px(x, y + 1, s.color); }
-  });
-  // accessory (its grid has the flame at 2,3)
-  if (s.extra && s.extra !== 'none') {
-    extraCells(s.extra, { x: lx }).forEach(function (c) { px(s.ox - 2 + c[0], s.oy - 3 + c[1], c[2]); });
-  }
-  if (s.paint) s.paint(px, s);
-}
-
-/* --- shared motion: gaze, flicker, blinking, only for scenes on screen --- */
-const seen = new IntersectionObserver(function (entries) {
-  entries.forEach(function (e) { const s = scenes.find(function (x) { return x.canvas === e.target; }); if (s) s.visible = e.isIntersecting; });
-});
-
-let pointer = null, pending = false;
-function lookAtPointer() {
-  pending = false;
-  scenes.forEach(function (s) {
-    if (!s.follow || !s.visible || !pointer) return;
-    const r = s.canvas.getBoundingClientRect();
-    const cx = r.left + (s.ox + 8) / s.cols * r.width, cy = r.top + (s.oy + 8) / s.rows * r.height;
-    const dx = pointer.x - cx, dy = pointer.y - cy, size = r.width * 16 / s.cols;
-    const nx = Math.abs(dx) < size * 0.2 ? 0 : Math.sign(dx);
-    const ny = dy < -size * 0.45 ? -1 : 0;
-    if (nx !== s.lookX || ny !== s.lookY) { s.lookX = nx; s.lookY = ny; draw(s); }
-  });
-}
-
-function startMotion() {
-  scenes.forEach(function (s) { seen.observe(s.canvas); });
-  window.addEventListener('resize', function () { scenes.forEach(function (s) { fit(s); draw(s); }); });
-  if (still) return;
-  window.addEventListener('pointermove', function (e) {
-    pointer = { x: e.clientX, y: e.clientY };
-    if (!pending) { pending = true; requestAnimationFrame(lookAtPointer); }
-  }, { passive: true });
-  // 4 frames a second
-  setInterval(function () {
-    scenes.forEach(function (s) {
-      if (!s.visible) return;
-      s.t++;
-      if (s.flicker) s.frame++;
-      if (s.flicker || s.animate) draw(s);
+function paint(s) {
+  const fill = BODY_COLOR[s.color] || C.pink;
+  s.body.setAttribute('fill', fill);
+  // eyes are the same colour as the icon, like in the official file
+  s.eyeGroup.replaceChildren();
+  if (!s.blink) {
+    const shape = EYES[s.eyes];
+    const dx = s.eyes === 'closed' ? 0 : s.dx, dy = s.eyes === 'closed' ? 0 : s.dy;
+    shape.at.forEach(function (a) {
+      rects(s.eyeGroup, shape.px.map(function (p) { return [a[0] + p[0] + dx, a[1] + p[1] + dy, p[2], p[3]]; }), fill);
     });
-  }, 250);
-  // blinking, a different rhythm for each flame
-  scenes.forEach(function (s) {
-    if (!s.follow) return;
+  }
+  // accessory
+  s.acc.replaceChildren();
+  const col = ACC_COLOR[s.color] || ACC_COLOR.pink;
+  (ACC[s.extra] || []).forEach(function (r) {
+    s.acc.appendChild(el('rect', { x: r[1], y: r[2], width: r[3], height: r[4], fill: col[r[0]] }));
+  });
+  if (s.pose === 'sleep') s.svg.querySelectorAll('.zs rect').forEach(function (r) { r.setAttribute('fill', s.box.closest('.tile-cream') ? C.night : C.cream); });
+}
+
+document.querySelectorAll('.sparky').forEach(makeSparky);
+
+/* ================= motion: gaze and blink ================= */
+
+// pause Sparkies that are off screen
+const seen = new IntersectionObserver(function (entries) {
+  entries.forEach(function (e) { const s = sparkies.find(function (x) { return x.box === e.target; }); if (s) s.visible = e.isIntersecting; });
+});
+sparkies.forEach(function (s) { seen.observe(s.box); });
+
+if (!still) {
+  // eyes follow the cursor, one pixel left, right or up
+  let pointer = null, pending = false;
+  window.addEventListener('pointermove', function (e) {
+    pointer = e;
+    if (pending) return;
+    pending = true;
+    requestAnimationFrame(function () {
+      pending = false;
+      sparkies.forEach(function (s) {
+        if (!s.visible || s.eyes === 'closed') return;
+        const r = s.svg.getBoundingClientRect();
+        // eye centre in the viewBox: x 8, y 11 (viewBox starts at -3, -6 and is 22 x 24)
+        const cx = r.left + r.width * (8 + 3) / 22, cy = r.top + r.height * (11 + 6) / 24;
+        const ox = pointer.clientX - cx, oy = pointer.clientY - cy;
+        const dx = Math.abs(ox) < r.width * 0.2 ? 0 : Math.sign(ox);
+        const dy = oy < -r.height * 0.5 ? -1 : 0;
+        if (dx !== s.dx || dy !== s.dy) { s.dx = dx; s.dy = dy; paint(s); }
+      });
+    });
+  }, { passive: true });
+
+  // blink every few seconds, each Sparky on its own rhythm
+  sparkies.forEach(function (s) {
+    if (s.eyes === 'closed') return;
     (function later() {
       setTimeout(function () {
-        if (s.visible && s.eyes === 'open') { s.blink = true; draw(s); setTimeout(function () { s.blink = false; draw(s); }, 140); }
+        if (s.visible && !document.hidden) {
+          s.blink = true; paint(s);
+          setTimeout(function () { s.blink = false; paint(s); }, 140);
+        }
         later();
       }, 2500 + Math.random() * 4000);
     })();
   });
 }
 
-/* ================= the flames on the page ================= */
-
-// hero: the logo itself
-const hero = document.getElementById('mascot');
-if (hero) makeScene(hero, { follow: true, flicker: true });
-
-// WinterHack: the flame shines a torch on a dark building, and only the windows in the beam light up
-const torch = document.getElementById('torch');
-if (torch) {
-  let seed = 11;
-  const rnd = function () { seed = (seed * 16807) % 2147483647; return seed / 2147483647; };
-  const generator = [];
-  for (let i = 0; i < 60; i++) generator.push(rnd() < 0.08);
-  const inBeam = function (x, y) {
-    if (x < 22) return false;
-    const spread = 1 + (x - 22) * 0.22;
-    return y >= 14.5 - spread && y <= 16.5 + spread;
-  };
-  makeScene(torch, {
-    cols: 58, rows: 22, ox: 0, oy: 4, lookX: 1,
-    paintBehind: function (px) {
-      // the beam
-      for (let x = 22; x < 58; x++) for (let y = 0; y < 22; y++) if (inBeam(x, y)) px(x, y, '#FFE3A8', 0.07 + 0.05 * (1 - (x - 22) / 36));
-      // building: windows two cells wide, three tall
-      let i = 0;
-      for (let wy = 1; wy + 3 <= 21; wy += 5) {
-        for (let wx = 32; wx + 2 <= 57; wx += 4) {
-          const lit = inBeam(wx + 1, wy + 1) || generator[i++];
-          for (let x = wx; x < wx + 2; x++) for (let y = wy; y < wy + 3; y++) px(x, y, lit ? EMBER : '#2C2752');
-        }
-      }
-    },
-    paint: function (px) {
-      // the torch in its hand
-      for (let x = 16; x <= 19; x++) { px(x, 15, CREAM); px(x, 16, CREAM); }
-      for (let y = 13; y <= 18; y++) { px(20, y, CREAM); px(21, y, CREAM); }
-    }
-  });
+/* ================= embers: loose pixels rising beside Sparky, like on the posters ================= */
+// Any element with data-embers="N" gets N embers, sized to one Sparky pixel.
+function makeEmbers(box) {
+  const n = parseInt(box.dataset.embers, 10) || 0;
+  const art = box.querySelector('svg, img');
+  box.querySelectorAll('.ember').forEach(function (e) { e.remove(); });
+  if (!art) return;
+  const b = box.getBoundingClientRect(), a = art.getBoundingClientRect();
+  const left = a.left - b.left, w = a.width;
+  const px = Math.max(3, Math.round(w / 22));
+  for (let i = 0; i < n; i++) {
+    const e = document.createElement('i');
+    e.className = 'ember';
+    e.setAttribute('aria-hidden', 'true');
+    const side = i % 2 ? 1 : -1;
+    const gap = px * (1 + Math.random() * 3);
+    const x = side < 0 ? left - gap - px : left + w + gap;
+    e.style.setProperty('--x', x.toFixed(0) + 'px');
+    e.style.setProperty('--y', (25 + Math.random() * 45) + '%');
+    e.style.setProperty('--s', (px * (Math.random() < 0.3 ? 1 : 0.6)).toFixed(1) + 'px');
+    e.style.setProperty('--rise', (px * (6 + Math.random() * 8)).toFixed(0) + 'px');
+    e.style.setProperty('--d', (2.2 + Math.random() * 2.6).toFixed(2) + 's');
+    e.style.setProperty('--delay', (-Math.random() * 4).toFixed(2) + 's');
+    if (Math.random() < 0.35) e.style.setProperty('--c', 'var(--aic-pink-deep)');
+    box.appendChild(e);
+  }
 }
-
-// Workshops: asleep until there are dates
-const sleepy = document.getElementById('sleepy');
-if (sleepy) {
-  const Z = ['####', '..#.', '.#..', '####'];
-  makeScene(sleepy, {
-    cols: 26, rows: 22, ox: 0, oy: 5, eyes: 'closed', animate: true,
-    paint: function (px, s) {
-      // two z's float up and fade, one after the other
-      [[17, 0], [21, 4]].forEach(function (z, k) {
-        const phase = still ? 2 : (s.t + k * 6) % 12;
-        const lift = Math.floor(phase / 3);
-        const alpha = still ? 1 : Math.max(0, 1 - phase / 12);
-        Z.forEach(function (r, y) { for (let x = 0; x < 4; x++) if (r[x] === '#') px(z[0] + x, z[1] + 6 - lift + y, CREAM, alpha); });
-      });
-    }
-  });
-}
-
-// team: every person gets their own flame
-document.querySelectorAll('.avatar canvas').forEach(function (c) {
-  const li = c.closest('.person');
-  makeScene(c, { cols: 20, rows: 20, ox: 2, oy: 3, follow: true,
-    color: COLORS[li.dataset.color] || COLORS.pink, extra: li.dataset.extra || 'none' });
-});
-
-// join: build your own flame
-const maker = document.getElementById('maker');
-let mine = null;
-if (maker) mine = makeScene(maker, { cols: 20, rows: 20, ox: 2, oy: 3, follow: true, flicker: true });
-
-startMotion();
+function allEmbers() { document.querySelectorAll('[data-embers]').forEach(makeEmbers); }
+allEmbers();
+let emberTimer = null;
+window.addEventListener('resize', function () { clearTimeout(emberTimer); emberTimer = setTimeout(allEmbers, 200); });
+window.addEventListener('load', allEmbers);
 
 /* ================= join form (preview: nothing is sent) ================= */
 (function () {
@@ -233,6 +213,8 @@ startMotion();
   if (!form) return;
   const status = document.getElementById('form-status');
   const caption = document.getElementById('maker-name');
+  const tile = document.getElementById('maker-tile');
+  const mine = sparkies.find(function (s) { return s.box.id === 'maker'; });
   const checks = {
     name: function (v) { return v.trim().length > 1; },
     email: function (v) { return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v.trim()); },
@@ -247,17 +229,22 @@ startMotion();
     return ok;
   }
 
-  // the flame maker
-  function updateFlame() {
+  // make your own Sparky: colour and something to wear. Deep pink goes on cream, as in the brandbook.
+  function updateSparky() {
     if (!mine) return;
-    mine.color = COLORS[form.elements.flame.value] || COLORS.pink;
+    mine.color = form.elements.color.value;
     mine.extra = form.elements.extra.value;
-    draw(mine);
+    const cream = mine.color === 'deep-pink';
+    tile.classList.toggle('tile-cream', cream);
+    tile.style.setProperty('--ember', cream ? 'var(--aic-pink-deep)' : BODY_COLOR[mine.color]);
+    paint(mine);
+    const what = mine.extra === 'none' ? '' : ', wearing ' + mine.extra;
+    mine.box.setAttribute('aria-label', 'Your Sparky, ' + mine.color.replace('-', ' ') + what);
   }
-  form.addEventListener('change', function (e) { if (e.target.name === 'flame' || e.target.name === 'extra') updateFlame(); });
+  form.addEventListener('change', function (e) { if (e.target.name === 'color' || e.target.name === 'extra') updateSparky(); });
   form.elements.name.addEventListener('input', function () {
     const first = form.elements.name.value.trim().split(/\s+/)[0];
-    caption.textContent = first ? first + "'s flame" : 'Your flame';
+    caption.textContent = first ? first + '’s Sparky' : 'Your Sparky';
   });
 
   form.addEventListener('submit', function (e) {
@@ -274,10 +261,9 @@ startMotion();
     if (checks[e.target.name] && e.target.closest('.field').classList.contains('bad')) validate(e.target);
   });
 
-  // a jump and a burst of pixel confetti
+  // a jump and a burst of pixel confetti in brand colours
   function celebrate() {
-    if (still || !mine) return;
-    const tile = maker.parentElement;
+    if (still) return;
     tile.classList.remove('jump'); void tile.offsetWidth; tile.classList.add('jump');
     const box = document.getElementById('join');
     const c = document.createElement('canvas');
@@ -286,7 +272,7 @@ startMotion();
     const r = box.getBoundingClientRect(), t = tile.getBoundingClientRect();
     c.width = r.width; c.height = r.height;
     const ctx = c.getContext('2d');
-    const cols = Object.values(COLORS).concat(['#16132B']);
+    const cols = [C.pink, C.deep, C.sage, C.night];
     const ox = t.left - r.left + t.width / 2, oy = t.top - r.top + t.height / 3;
     const bits = [];
     for (let i = 0; i < 90; i++) {
