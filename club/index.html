@@ -82,7 +82,7 @@
         <div class="event-info">
           <h3>LS WinterHack</h3>
           <p>What if Barcelona lost power for 72 hours? Two days at La Salle Campus Barcelona to build what the city would need. In English, free food, prizes and Red Bull.</p>
-          <div class="windows" id="windows" aria-hidden="true"></div>
+          <canvas class="pixel torch" id="torch" aria-hidden="true"></canvas>
         </div>
         <a class="btn" href="../">See the hackathon</a>
       </li>
@@ -92,6 +92,7 @@
           <h3>Workshops</h3>
           <p>Short, practical sessions. Dates and topics coming soon.</p>
         </div>
+        <canvas class="pixel sleepy" id="sleepy" aria-hidden="true"></canvas>
       </li>
     </ol>
   </section>
@@ -101,21 +102,27 @@
       <h2 id="team-title">The team</h2>
       <p>The students who run the club. Want to help run it too? Say so when you join.</p>
     </div>
-    <!-- To add a person: copy one <li>, change the initials, the name and the role -->
+    <!-- To add a person: copy one <li> and change the name and the role.
+         data-color: pink, ember, sky, lilac, snow or lime
+         data-extra: none, glasses, headphones, cap, beanie or antenna -->
     <ul class="people">
-      <li class="person"><span class="avatar" aria-hidden="true">M</span><p class="name">Marc [SURNAME]</p><p class="role">[ROLE]</p></li>
-      <li class="person"><span class="avatar" aria-hidden="true">?</span><p class="name">[NAME]</p><p class="role">Website</p></li>
-      <li class="person"><span class="avatar" aria-hidden="true">?</span><p class="name">[NAME]</p><p class="role">[ROLE]</p></li>
-      <li class="person"><span class="avatar" aria-hidden="true">?</span><p class="name">[NAME]</p><p class="role">[ROLE]</p></li>
-      <li class="person"><span class="avatar" aria-hidden="true">?</span><p class="name">[NAME]</p><p class="role">[ROLE]</p></li>
-      <li class="person"><span class="avatar" aria-hidden="true">?</span><p class="name">[NAME]</p><p class="role">[ROLE]</p></li>
+      <li class="person" data-color="pink" data-extra="none"><span class="avatar"><canvas aria-hidden="true"></canvas></span><p class="name">Marc [SURNAME]</p><p class="role">[ROLE]</p></li>
+      <li class="person" data-color="sky" data-extra="glasses"><span class="avatar"><canvas aria-hidden="true"></canvas></span><p class="name">[NAME]</p><p class="role">Website</p></li>
+      <li class="person" data-color="ember" data-extra="headphones"><span class="avatar"><canvas aria-hidden="true"></canvas></span><p class="name">[NAME]</p><p class="role">[ROLE]</p></li>
+      <li class="person" data-color="lilac" data-extra="cap"><span class="avatar"><canvas aria-hidden="true"></canvas></span><p class="name">[NAME]</p><p class="role">[ROLE]</p></li>
+      <li class="person" data-color="snow" data-extra="beanie"><span class="avatar"><canvas aria-hidden="true"></canvas></span><p class="name">[NAME]</p><p class="role">[ROLE]</p></li>
+      <li class="person" data-color="lime" data-extra="antenna"><span class="avatar"><canvas aria-hidden="true"></canvas></span><p class="name">[NAME]</p><p class="role">[ROLE]</p></li>
     </ul>
   </section>
 
   <section class="join" id="join" aria-labelledby="join-title">
     <div class="join-text">
       <h2 id="join-title">Join the club</h2>
-      <p>Tell us who you are and what you'd like to do, and we'll get in touch.</p>
+      <p>Tell us who you are and what you'd like to do, and we'll get in touch. Every member gets their own flame, so make yours.</p>
+      <figure class="maker">
+        <div class="maker-tile"><canvas id="maker" role="img" aria-label="Your flame, built from the choices in the form"></canvas></div>
+        <figcaption id="maker-name">Your flame</figcaption>
+      </figure>
       <p class="preview-note">Preview: this form doesn't send anything yet.</p>
     </div>
     <form class="join-form" id="join-form" novalidate>
@@ -141,6 +148,28 @@
           <label><input type="checkbox" name="into" value="hackathons"> Hackathons</label>
           <label><input type="checkbox" name="into" value="projects"> Building projects</label>
           <label><input type="checkbox" name="into" value="organise"> Helping run the club</label>
+        </div>
+      </fieldset>
+      <fieldset class="field">
+        <legend>Your flame's colour</legend>
+        <div class="swatches">
+          <label class="swatch" style="--c:#FF4F8B"><input type="radio" name="flame" value="pink" checked><span>Pink</span></label>
+          <label class="swatch" style="--c:#FFB547"><input type="radio" name="flame" value="ember"><span>Ember</span></label>
+          <label class="swatch" style="--c:#5CE1E6"><input type="radio" name="flame" value="sky"><span>Sky</span></label>
+          <label class="swatch" style="--c:#B69CFF"><input type="radio" name="flame" value="lilac"><span>Lilac</span></label>
+          <label class="swatch" style="--c:#F2F0F5"><input type="radio" name="flame" value="snow"><span>Snow</span></label>
+          <label class="swatch" style="--c:#C6F36B"><input type="radio" name="flame" value="lime"><span>Lime</span></label>
+        </div>
+      </fieldset>
+      <fieldset class="field">
+        <legend>Something to wear</legend>
+        <div class="chips">
+          <label><input type="radio" name="extra" value="none" checked><span>Nothing</span></label>
+          <label><input type="radio" name="extra" value="glasses"><span>Glasses</span></label>
+          <label><input type="radio" name="extra" value="headphones"><span>Headphones</span></label>
+          <label><input type="radio" name="extra" value="cap"><span>Cap</span></label>
+          <label><input type="radio" name="extra" value="beanie"><span>Beanie</span></label>
+          <label><input type="radio" name="extra" value="antenna"><span>Antenna</span></label>
         </div>
       </fieldset>
       <button class="btn btn-dark" type="submit">Join the club</button>
