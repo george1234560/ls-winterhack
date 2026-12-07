@@ -4,129 +4,211 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>AI Club · La Salle Campus Barcelona</title>
-<meta name="description" content="The hands-on AI club at La Salle Campus Barcelona. Open to every degree, no coding needed. Workshops, hackathons and people to build with.">
+<meta name="description" content="Hands-on AI for the whole campus. The AI club at La Salle Campus Barcelona: workshops, hackathons and people to build with. Any degree, no coding needed.">
 <!-- Not public yet: remove this line on launch day -->
 <meta name="robots" content="noindex">
 <meta property="og:title" content="AI Club">
-<meta property="og:description" content="The hands-on AI club at La Salle Campus Barcelona. Open to every degree, no coding needed.">
+<meta property="og:description" content="Hands-on AI for the whole campus. La Salle Campus Barcelona.">
 <meta property="og:image" content="assets/social.png">
-<meta name="theme-color" content="#141216">
+<meta name="theme-color" content="#121116">
 <link rel="icon" href="assets/logo/ai-club-icon-2c-pink.svg" type="image/svg+xml">
 <link rel="icon" href="assets/logo/ai-club-favicon-32.png" type="image/png" sizes="32x32">
 <link rel="apple-touch-icon" href="assets/logo/ai-club-icon-2c-pink-180.png">
-<link rel="preload" href="fonts/instrument-serif.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="fonts/geist.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="club.css?v=10">
+<link rel="preload" href="fonts/big-shoulders-900.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/archivo.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="club.css?v=16">
 </head>
 <body>
 
 <a class="skip" href="#main">Skip to content</a>
 
 <header class="top">
-  <a class="brand" href="#top">
-    <img class="lockup" src="assets/logo/ai-club-lockup-horizontal-on-dark.svg" alt="AI Club, back to top" width="142" height="36">
+  <a class="brand" href="#top" aria-label="AI Club, back to top">
+    <span class="sparky brand-mark" data-size="small"><img src="assets/logo/ai-club-icon-2c-pink.svg" alt=""></span>
+    <span class="brand-name">AI Club</span>
+    <span class="brand-sig">La Salle Campus Barcelona</span>
   </a>
   <nav aria-label="Main">
     <ul>
-      <li><a href="#about">About</a></li>
+      <li><a href="#about">What we do</a></li>
       <li><a href="#events">Events</a></li>
-      <li><a href="#team">Team</a></li>
+      <li><a href="#team">Crew</a></li>
     </ul>
+    <button class="motion" id="motion" type="button" aria-pressed="false"><span class="motion-icon" aria-hidden="true"></span><span class="motion-text">Pause motion</span></button>
     <a class="btn btn-small" href="#join">Join</a>
   </nav>
 </header>
 
 <main id="main">
 
+  <!-- ============ HERO: a poster ============ -->
   <section class="hero" id="top" aria-labelledby="hero-title">
     <div class="hero-text">
-      <h1 id="hero-title">This is not just a story, <em>it’s our future.</em></h1>
-      <p class="lead">AI Club is the hands-on AI club at La Salle Campus Barcelona. Open to every degree, no coding needed.</p>
+      <p class="tag">Welcome</p>
+      <h1 id="hero-title" class="poster-type">Hands&#8209;on AI for the whole <mark>campus.</mark></h1>
+      <p class="slogan">This is not just a story, it’s our future.</p>
+      <p class="lead">The AI club at La Salle Campus Barcelona. Any degree, no coding needed. We learn by building things, not by reading about them.</p>
       <div class="actions">
         <a class="btn" href="#join">Join the club</a>
         <a class="quiet" href="../">LS WinterHack, 19 to 20 January</a>
       </div>
     </div>
-    <!-- Sparky is the full flame icon. The <img> is the official SVG, shown without JS. club.js swaps it
-         for an inline copy of the same official path so the eyes can follow the cursor and blink. -->
-    <figure class="hero-flame" data-embers="14">
-      <span class="sparky bob" data-pose="hero" data-color="pink" role="img" aria-label="Sparky, the AI Club mascot, watching your cursor"><img src="assets/logo/ai-club-icon-2c-pink.svg" alt=""></span>
-    </figure>
-  </section>
-
-  <section class="about" id="about" aria-labelledby="about-title">
-    <h2 id="about-title">What we do</h2>
-    <div class="about-body">
-      <p class="lead">A place at La Salle to learn AI by making things, not just reading about them.</p>
-      <dl class="doings">
-        <div>
-          <dt>Hackathons</dt>
-          <dd>Two days, a real problem and a team. Our first one is LS WinterHack, open to every Ramon Llull student.</dd>
-        </div>
-        <div>
-          <dt>Workshops</dt>
-          <dd>Hands-on sessions where you leave with something that runs on your own laptop. First dates are announced after WinterHack.</dd>
-        </div>
-        <div>
-          <dt>People to build with</dt>
-          <dd>Engineers, designers, business and architecture students in one room. If you want a team for your next hackathon, this is where you find it.</dd>
-        </div>
-      </dl>
+    <div class="hero-stage" data-embers="16">
+      <!-- Sparky. The <img> is the official icon, shown without JS. club.js draws a live copy
+           whose flame flickers and whose eyes follow you. Press it to stoke the fire. -->
+      <button class="stoke" type="button" id="stoke" aria-label="Stoke Sparky’s fire">
+        <span class="sparky" data-pose="hero" data-color="pink" data-flicker><img src="assets/logo/ai-club-icon-2c-pink.svg" alt=""></span>
+      </button>
+      <p class="stoke-hint" id="stoke-hint" aria-live="polite">Poke Sparky</p>
     </div>
   </section>
 
+  <!-- ============ TICKER ============ -->
+  <div class="ticker" aria-hidden="true">
+    <div class="ticker-track">
+      <span>Workshops</span><i></i><span>Hackathons</span><i></i><span>Open source</span><i></i><span>Any degree</span><i></i><span>No coding needed</span><i></i><span>Build things</span><i></i>
+      <span>Workshops</span><i></i><span>Hackathons</span><i></i><span>Open source</span><i></i><span>Any degree</span><i></i><span>No coding needed</span><i></i><span>Build things</span><i></i>
+    </div>
+  </div>
+
+  <!-- ============ WHAT WE DO: poster strips ============ -->
+  <section class="about" id="about" aria-labelledby="about-title">
+    <h2 id="about-title" class="visually-hidden">What we do</h2>
+
+    <article class="strip">
+      <div class="strip-text">
+        <p class="tag">Hackathons</p>
+        <h3 class="poster-type">Good ideas, built <mark>together.</mark></h3>
+        <p>Two days, a real problem and a team. Our first one is LS WinterHack, open to every Ramon Llull student.</p>
+      </div>
+      <div class="strip-art clock">
+        <p class="clock-label" id="clock-label">WinterHack starts in</p>
+        <p class="clock-time" id="clock-time">19 January 2027</p>
+        <div class="clock-bar" id="clock-bar" aria-hidden="true" hidden></div>
+      </div>
+    </article>
+
+    <article class="strip strip-flip">
+      <div class="strip-text">
+        <p class="tag">Workshops</p>
+        <h3 class="poster-type">One workshop, one new <mark>skill.</mark></h3>
+        <p>Hands-on sessions where you leave with something that runs on your own laptop. First dates are announced after WinterHack.</p>
+      </div>
+      <div class="strip-art term" aria-hidden="true">
+        <div class="term-bar"><i></i><i></i><i></i><span>~/workshop</span></div>
+        <pre class="term-body" id="term"><span class="t-in">$ pip install scikit-learn</span>
+<span class="t-out">Successfully installed</span>
+<span class="t-in">$ python my_first_model.py</span>
+<span class="t-out">training ██████████ 100%</span>
+<span class="t-ok">✓ it runs on your laptop</span></pre>
+      </div>
+    </article>
+
+    <article class="strip">
+      <div class="strip-text">
+        <p class="tag">People to build with</p>
+        <h3 class="poster-type">New here? Say <mark>hi.</mark></h3>
+        <p>Engineers, designers, business and architecture students in one room. If you want a team for your next hackathon, this is where you find it.</p>
+      </div>
+      <ul class="strip-art stickers" aria-hidden="true">
+        <li style="--c:#FF4F8B;--r:-7deg"><small>Hello, I study</small>Engineering</li>
+        <li style="--c:#5CE1E6;--r:5deg"><small>Hello, I study</small>Design</li>
+        <li style="--c:#FFB547;--r:-3deg"><small>Hello, I study</small>Business</li>
+        <li style="--c:#B69CFF;--r:8deg"><small>Hello, I study</small>Architecture</li>
+        <li style="--c:#C6F36B;--r:-5deg"><small>Hello, I study</small>AI &amp; Data</li>
+        <li class="sticker-you" style="--r:4deg"><small>Hello, I study</small>Your thing?</li>
+      </ul>
+    </article>
+  </section>
+
+  <!-- ============ EVENTS: tickets ============ -->
   <section class="events" id="events" aria-labelledby="events-title">
-    <h2 id="events-title">Events</h2>
-    <ol class="event-list">
-      <li class="event event-main">
-        <p class="event-date"><time datetime="2027-01-19">19</time>–<time datetime="2027-01-20">20 Jan</time> <span>2027</span></p>
-        <div class="event-info">
-          <h3>LS WinterHack</h3>
+    <h2 id="events-title" class="poster-type section-title">What’s <mark>on.</mark></h2>
+    <ol class="tickets">
+      <li class="ticket">
+        <div class="stub">
+          <p class="stub-label">Admit one</p>
+          <p class="stub-date"><time datetime="2027-01-19">19</time>–<time datetime="2027-01-20">20</time></p>
+          <p class="stub-month">Jan 2027</p>
+        </div>
+        <div class="ticket-body">
+          <p class="tag">Hackathon</p>
+          <h3 class="poster-type">LS WinterHack</h3>
           <p>What if Barcelona lost power for 72 hours? Two days at La Salle Campus Barcelona to build what the city would need. In English, free food, prizes and Red Bull.</p>
           <a class="btn" href="../">See the hackathon</a>
         </div>
-        <span class="event-flame" data-embers="6"><span class="sparky bob" data-color="pink"><img src="assets/logo/ai-club-icon-2c-pink.svg" alt=""></span></span>
+        <div class="ticket-art" data-embers="6"><span class="sparky" data-color="snow" data-extra="beanie" data-flicker><img src="assets/logo/ai-club-icon-2c-pink.svg" alt=""></span></div>
       </li>
-      <li class="event">
-        <p class="event-date">Spring <span>2027</span></p>
-        <div class="event-info">
-          <h3>Workshops</h3>
-          <p>Short, practical sessions. Dates and topics coming soon.</p>
+      <li class="ticket ticket-soon">
+        <div class="stub">
+          <p class="stub-label">Soon</p>
+          <p class="stub-date">Spring</p>
+          <p class="stub-month">2027</p>
         </div>
-        <span class="event-flame event-flame-small sleepy"><span class="sparky bob" data-pose="sleep" data-color="pink"><img src="assets/logo/ai-club-icon-2c-pink.svg" alt=""></span></span>
+        <div class="ticket-body">
+          <p class="tag">Workshops</p>
+          <h3 class="poster-type">Workshops</h3>
+          <p>Short, practical sessions. Dates and topics coming soon. Sparky is saving energy until then.</p>
+        </div>
+        <div class="ticket-art"><span class="sparky" data-pose="sleep" data-color="lilac"><img src="assets/logo/ai-club-icon-2c-pink.svg" alt=""></span></div>
       </li>
     </ol>
   </section>
 
+  <!-- ============ CREW ============ -->
   <section class="team" id="team" aria-labelledby="team-title">
     <div class="team-head">
-      <h2 id="team-title">The team</h2>
+      <h2 id="team-title" class="poster-type section-title">The <mark>crew.</mark></h2>
       <p>The students who run the club. Want to help run it too? Say so when you join.</p>
     </div>
     <!-- To add a person: copy one <li> and change the name, the role, data-color and data-extra.
-         data-color: pink, cream or sage (on a night tile), or deep-pink (needs "tile-cream" on .avatar and).
-         data-extra: none, glasses, headphones, cap, beanie or antenna. -->
+         data-color: pink, ember, sky, lilac, snow or lime
+         data-extra: none, glasses, headphones, cap, beanie or antenna -->
     <ul class="people">
       <li class="person"><span class="avatar"><span class="sparky" data-color="pink" data-extra="cap"><img src="assets/logo/ai-club-icon-2c-pink.svg" alt=""></span></span><p class="name">Marc [SURNAME]</p><p class="role">[ROLE]</p></li>
-      <li class="person"><span class="avatar tile-cream"><span class="sparky" data-color="deep-pink" data-extra="glasses"><img src="assets/logo/ai-club-icon-2c-deep-pink-on-cream.svg" alt=""></span></span><p class="name">[NAME]</p><p class="role">Website</p></li>
-      <li class="person"><span class="avatar"><span class="sparky" data-color="sage" data-extra="headphones"><img src="assets/logo/ai-club-icon-2c-pink.svg" alt=""></span></span><p class="name">[NAME]</p><p class="role">[ROLE]</p></li>
-      <li class="person"><span class="avatar"><span class="sparky" data-color="cream" data-extra="beanie"><img src="assets/logo/ai-club-icon-2c-pink.svg" alt=""></span></span><p class="name">[NAME]</p><p class="role">[ROLE]</p></li>
-      <li class="person"><span class="avatar"><span class="sparky" data-color="pink" data-extra="antenna"><img src="assets/logo/ai-club-icon-2c-pink.svg" alt=""></span></span><p class="name">[NAME]</p><p class="role">[ROLE]</p></li>
-      <li class="person"><span class="avatar tile-cream"><span class="sparky" data-color="deep-pink" data-extra="headphones"><img src="assets/logo/ai-club-icon-2c-deep-pink-on-cream.svg" alt=""></span></span><p class="name">[NAME]</p><p class="role">[ROLE]</p></li>
+      <li class="person"><span class="avatar"><span class="sparky" data-color="sky" data-extra="glasses"><img src="assets/logo/ai-club-icon-2c-pink.svg" alt=""></span></span><p class="name">[NAME]</p><p class="role">Website</p></li>
+      <li class="person"><span class="avatar"><span class="sparky" data-color="ember" data-extra="headphones"><img src="assets/logo/ai-club-icon-2c-pink.svg" alt=""></span></span><p class="name">[NAME]</p><p class="role">[ROLE]</p></li>
+      <li class="person"><span class="avatar"><span class="sparky" data-color="lilac" data-extra="beanie"><img src="assets/logo/ai-club-icon-2c-pink.svg" alt=""></span></span><p class="name">[NAME]</p><p class="role">[ROLE]</p></li>
+      <li class="person"><span class="avatar"><span class="sparky" data-color="lime" data-extra="antenna"><img src="assets/logo/ai-club-icon-2c-pink.svg" alt=""></span></span><p class="name">[NAME]</p><p class="role">[ROLE]</p></li>
+      <li class="person"><span class="avatar"><span class="sparky" data-color="snow" data-extra="none"><img src="assets/logo/ai-club-icon-2c-pink.svg" alt=""></span></span><p class="name">[NAME]</p><p class="role">[ROLE]</p></li>
     </ul>
   </section>
 
+  <!-- ============ JOIN: make your own Sparky ============ -->
   <section class="join" id="join" aria-labelledby="join-title">
     <div class="join-text">
-      <h2 id="join-title">Join the club</h2>
-      <p>Tell us who you are and what you’d like to do, and we’ll get in touch. Every member gets their own Sparky, so make yours.</p>
+      <p class="tag tag-ink">Join</p>
+      <h2 id="join-title" class="poster-type">Make your own <mark>Sparky.</mark></h2>
+      <p>Every member gets their own. Pick a colour and something to wear, tell us who you are, and we’ll get in touch.</p>
       <figure class="maker">
-        <div class="maker-tile" id="maker-tile" data-embers="8"><span class="sparky" id="maker" data-color="pink" data-extra="none" role="img" aria-label="Your Sparky"><img src="assets/logo/ai-club-icon-2c-pink.svg" alt=""></span></div>
-        <figcaption id="maker-name">Your Sparky</figcaption>
+        <div class="maker-tile" id="maker-tile" data-embers="8"><span class="sparky" id="maker" data-color="pink" data-extra="none" data-flicker role="img" aria-label="Your Sparky, pink"><img src="assets/logo/ai-club-icon-2c-pink.svg" alt=""></span></div>
+        <figcaption><span id="maker-name">Your Sparky</span> <button class="shuffle" type="button" id="shuffle">Shuffle</button></figcaption>
       </figure>
-      <p class="preview-note"><span class="tag">Preview</span> This form doesn’t send anything yet.</p>
+      <p class="preview-note"><span class="tag tag-ink">Preview</span> This form doesn’t send anything yet.</p>
     </div>
     <form class="join-form" id="join-form" novalidate>
+      <fieldset class="field">
+        <legend>Colour</legend>
+        <div class="swatches">
+          <label><input type="radio" name="color" value="pink" checked><span style="--c:#FF4F8B">Pink</span></label>
+          <label><input type="radio" name="color" value="ember"><span style="--c:#FFB547">Ember</span></label>
+          <label><input type="radio" name="color" value="sky"><span style="--c:#5CE1E6">Sky</span></label>
+          <label><input type="radio" name="color" value="lilac"><span style="--c:#B69CFF">Lilac</span></label>
+          <label><input type="radio" name="color" value="snow"><span style="--c:#F4ECE6">Snow</span></label>
+          <label><input type="radio" name="color" value="lime"><span style="--c:#C6F36B">Lime</span></label>
+        </div>
+      </fieldset>
+      <fieldset class="field">
+        <legend>Something to wear</legend>
+        <div class="chips">
+          <label><input type="radio" name="extra" value="none" checked><span>Nothing</span></label>
+          <label><input type="radio" name="extra" value="glasses"><span>Glasses</span></label>
+          <label><input type="radio" name="extra" value="headphones"><span>Headphones</span></label>
+          <label><input type="radio" name="extra" value="cap"><span>Cap</span></label>
+          <label><input type="radio" name="extra" value="beanie"><span>Beanie</span></label>
+          <label><input type="radio" name="extra" value="antenna"><span>Antenna</span></label>
+        </div>
+      </fieldset>
       <div class="field">
         <label for="f-name">Full name</label>
         <input id="f-name" name="name" type="text" autocomplete="name" required>
@@ -151,27 +233,7 @@
           <label><input type="checkbox" name="into" value="organise"> Helping run the club</label>
         </div>
       </fieldset>
-      <fieldset class="field">
-        <legend>Your Sparky’s colour</legend>
-        <div class="chips">
-          <label><input type="radio" name="color" value="pink" checked><span><i class="swatch" style="--c:#F2709C"></i>Pink</span></label>
-          <label><input type="radio" name="color" value="deep-pink"><span><i class="swatch" style="--c:#B83A66"></i>Deep pink</span></label>
-          <label><input type="radio" name="color" value="cream"><span><i class="swatch" style="--c:#F3EEE7"></i>Cream</span></label>
-          <label><input type="radio" name="color" value="sage"><span><i class="swatch" style="--c:#C5D3BD"></i>Sage</span></label>
-        </div>
-      </fieldset>
-      <fieldset class="field">
-        <legend>Something to wear</legend>
-        <div class="chips">
-          <label><input type="radio" name="extra" value="none" checked><span>Nothing</span></label>
-          <label><input type="radio" name="extra" value="glasses"><span>Glasses</span></label>
-          <label><input type="radio" name="extra" value="headphones"><span>Headphones</span></label>
-          <label><input type="radio" name="extra" value="cap"><span>Cap</span></label>
-          <label><input type="radio" name="extra" value="beanie"><span>Beanie</span></label>
-          <label><input type="radio" name="extra" value="antenna"><span>Antenna</span></label>
-        </div>
-      </fieldset>
-      <button class="btn btn-dark" type="submit">Join the club</button>
+      <button class="btn btn-ink" type="submit">Join the club</button>
       <p class="form-status" id="form-status" role="status" aria-live="polite"></p>
     </form>
   </section>
@@ -179,14 +241,16 @@
 </main>
 
 <footer class="foot">
-  <img class="lockup-sig" src="assets/logo/ai-club-lockup-horizontal-signature-on-dark.svg" alt="AI Club, La Salle Campus Barcelona" width="215" height="56">
-  <p>A student club at La Salle, Universitat Ramon Llull. Barcelona.</p>
-  <ul>
-    <li><a href="mailto:aiclublasalle@gmail.com">aiclublasalle@gmail.com</a></li>
-    <li><a href="[INSTAGRAM]">Instagram</a></li>
-  </ul>
+  <p class="foot-word" aria-hidden="true">AI Club</p>
+  <div class="foot-row">
+    <p>A student club at La Salle, Universitat Ramon Llull. Barcelona.</p>
+    <ul>
+      <li><a href="mailto:aiclublasalle@gmail.com">aiclublasalle@gmail.com</a></li>
+      <li><a href="[INSTAGRAM]">Instagram</a></li>
+    </ul>
+  </div>
 </footer>
 
-<script src="club.js?v=10" defer></script>
+<script src="club.js?v=14" defer></script>
 </body>
 </html>
