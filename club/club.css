@@ -243,5 +243,5 @@ input::placeholder { color: #6E6889; }
 }
 .foot .lockup { color: var(--text); }
 .foot ul { display: flex; gap: var(--s4); margin: 0 0 0 auto; padding: 0; list-style: none; }
-.foot a { color: var(--text); text-underline-offset: 4px; }
-@media (max-width: 640px) { .foot ul { margin: 0; flex-direction: column; gap: var(--s1); } }
+.foot a { display: inline-flex; align-items: center; min-height: 44px; color: var(--text); text-underline-offset: 4px; }
+@media (max-width: 640px) { .foot ul { margin: 0; flex-direction: column; gap: 0; } }
