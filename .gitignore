@@ -1,0 +1,13 @@
+# Local only
+CLAUDE.md
+.claude/
+
+# Brand source files (photos, emails, big videos): never commit
+brand/
+
+# Sign-up exports and script output: never commit
+*.xlsx
+*.xls
+*.csv
+private/
+*.zip
