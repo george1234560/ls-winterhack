@@ -2,194 +2,1325 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="robots" content="noindex">
-<title>LS Winter Hack</title>
-<!-- it was supposed to be an evil AI -->
-<meta name="description" content="LS Winter Hack, 19-20 Jan 2027 at La Salle Campus Barcelona. What if Barcelona lost power for 72 hours? Two days to build what the city would need.">
-<meta name="theme-color" content="#0E0C1D">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>LSWinterHack 2027 (Copy)</title>
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta name="theme-color" content="#14122B">
+<meta name="description" content="LSWinterHack 2027: a two-day hackathon at La Salle Campus Barcelona, 19–20 January 2027. Free, every meal included, open to all URL students.">
+<style>
+html,body{background:#14122B}
+/* LSWinterHack 2027 · v2
+   VOICE: a winter survival story told by Nova, confident and a bit playful
+   PICTURE: flat 3D frozen city ruled by Null
+   COLOUR: night #14122B, snow #EEEBF4, pink #FF4F8B (actions), lime #D7FF3A (highlights)
+   TYPE: Big Shoulders Display 900 for headings, Space Grotesk for text. Both self-hosted. three.js comes from jsDelivr, pinned. */
+@font-face{font-family:"Big Shoulders Display";font-weight:900;font-display:swap;src:url(fonts/big-shoulders-display-latin-900-normal.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:"Big Shoulders Display";font-weight:900;font-display:swap;src:url(fonts/big-shoulders-display-latin-ext-900-normal.woff2) format("woff2");unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF}
+@font-face{font-family:"Space Grotesk";font-weight:400;font-display:swap;src:url(fonts/space-grotesk-latin-400-normal.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:"Space Grotesk";font-weight:400;font-display:swap;src:url(fonts/space-grotesk-latin-ext-400-normal.woff2) format("woff2");unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF}
+@font-face{font-family:"Space Grotesk";font-weight:500;font-display:swap;src:url(fonts/space-grotesk-latin-500-normal.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:"Space Grotesk";font-weight:500;font-display:swap;src:url(fonts/space-grotesk-latin-ext-500-normal.woff2) format("woff2");unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF}
+@font-face{font-family:"Space Grotesk";font-weight:700;font-display:swap;src:url(fonts/space-grotesk-latin-700-normal.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:"Space Grotesk";font-weight:700;font-display:swap;src:url(fonts/space-grotesk-latin-ext-700-normal.woff2) format("woff2");unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF}
+
+:root{color-scheme:dark;--night:#14122B;--night2:#1E1B3A;--edge:#2E2A4F;--snow:#EEEBF4;--ink:#14122B;--muted:#14122B;--soft:#F4F1F6;--dim:#F4F1F6;--line:#CFCADD;--pink:#FF4F8B;--lime:#D7FF3A;--lilac:#B69CFF;
+  --frost:rgba(20,18,43,.78);--ease:cubic-bezier(.22,1,.36,1);--r:24px}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:80px;overflow-x:clip}
+body{margin:0;color:#F4F1F6;font:17px/1.6 "Space Grotesk",system-ui,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
+::selection{background:var(--pink);color:var(--night)}
+h1,h2,h3{font-family:"Big Shoulders Display",Impact,sans-serif;font-weight:900;line-height:.95;margin:0;text-wrap:balance}
+p{margin:0 0 14px}
+a{color:inherit}
+button,input,select,textarea{font:inherit}
+.wrap{max-width:1180px;margin:0 auto}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+:focus-visible{outline:3px solid var(--lime);outline-offset:3px}
+
+/* one material: frosted night glass */
+.frost.solid{background:rgba(20,18,43,.96)}
+@media (hover:none),(max-width:900px){.frost{-webkit-backdrop-filter:none!important;backdrop-filter:none!important;background:rgba(20,18,43,.92)!important}}
+.frost{background:var(--frost);-webkit-backdrop-filter:blur(16px) saturate(1.2);backdrop-filter:blur(16px) saturate(1.2);border:1px solid rgba(255,255,255,.09)}
+
+/* buttons: pills */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:48px;padding:0 24px;border-radius:999px;border:0;background:#F4F1F6;color:var(--night);font-weight:700;font-size:16px;text-decoration:none;cursor:pointer;transition:transform .2s var(--ease),background-color .2s}
+.btn:hover{background:#fff}
+.btn:active{transform:scale(.97)}
+.btn.pink{background:var(--pink);color:var(--night)}
+.btn.pink:hover{background:#ff6a9d}
+.btn.dark{background:var(--night);color:#F4F1F6}
+.btn.dark:hover{background:#2B2748}
+.btn.small{min-height:40px;padding:0 18px;font-size:15px}
+.btn:disabled{opacity:.6;cursor:wait}
+
+/* header */
+header{position:sticky;top:0;z-index:30;display:flex;align-items:center;gap:20px;padding:12px max(4vw,16px);border-width:0 0 1px}
+.brand{display:flex;align-items:center;gap:12px;text-decoration:none}
+.brand .fire{width:28px;height:28px;display:block}
+.club{font-family:"Big Shoulders Display",sans-serif;font-weight:900;font-size:26px;line-height:1;color:var(--pink);white-space:nowrap}
+.brand span{font-family:"Big Shoulders Display",sans-serif;font-weight:900;font-size:21px;padding-left:12px;border-left:1px solid #3A3560}
+nav{display:flex;gap:22px;margin-left:auto;align-items:center}
+nav .links{display:flex;gap:22px}
+nav .links a{text-decoration:none;color:var(--soft);font-size:15px}
+nav .links a:hover{color:#fff}
+.langs{display:flex;border-radius:999px;background:#2A2650;padding:3px}
+.langs button{background:none;border:0;color:var(--soft);padding:4px 10px;border-radius:999px;cursor:pointer;font-size:14px;min-height:32px}
+.langs button[aria-pressed=true]{background:#F4F1F6;color:var(--night);font-weight:700}
+.mlangs{display:none}
+header .btn{white-space:nowrap}
+.place,.sub,.hero h1{text-wrap:balance}
+.sound-btn{display:grid;place-items:center;width:40px;height:40px;border:0;border-radius:50%;background:#2A2650;color:#F4F1F6;cursor:pointer;flex:none}
+.sound-btn svg{width:20px;height:20px}
+.sound-btn .off,.sound-btn[aria-pressed="false"] .on{display:none}
+.sound-btn[aria-pressed="false"] .off{display:block}
+.sound-btn:focus-visible{outline:3px solid var(--lime);outline-offset:2px}
+.menu-btn{display:none;background:none;border:0;color:#F4F1F6;width:44px;height:44px;border-radius:50%;cursor:pointer}
+.menu-btn svg{width:22px;height:22px}
+
+/* scene */
+#scene{position:fixed;inset:0;width:100%;height:100vh;height:100lvh;z-index:0;display:block;background:var(--night)}
+main{position:relative;z-index:1}
+
+/* hero */
+.hero{position:relative;height:calc(100svh - 65px);min-height:620px;max-height:960px;overflow:hidden}
+.hero-text{position:relative;z-index:2;text-align:center;padding:clamp(36px,8vh,88px) 16px 0}
+.hero h1{font-size:clamp(44px,14vw,138px);line-height:.88;letter-spacing:.005em}
+.hero h1 b{color:var(--pink);font-weight:900}
+.sub{font-size:clamp(17px,1.9vw,20px);max-width:34rem;margin:18px auto 0;color:#F4F1F6;text-shadow:0 1px 2px rgba(10,8,25,.9),0 0 18px rgba(10,8,25,.85)}
+.hero-fade{position:absolute;left:0;right:0;bottom:0;height:42%;z-index:1;background:linear-gradient(to bottom,rgba(20,18,43,0),rgba(20,18,43,.82) 60%,#14122B);pointer-events:none}
+.hero-foot{position:absolute;z-index:2;left:0;right:0;bottom:clamp(28px,6vh,56px);display:flex;justify-content:space-between;align-items:flex-end;gap:24px;padding:0 max(4vw,16px);flex-wrap:wrap}
+.date{font-family:"Big Shoulders Display",sans-serif;font-weight:900;font-size:clamp(44px,6vw,76px);line-height:.92}
+.place{color:var(--soft);margin-top:8px}
+.hero-foot .actions{display:flex;gap:10px;flex-wrap:wrap}
+.reveal{opacity:0;transform:translateY(24px);animation:rise .9s var(--ease) forwards}
+.d1{animation-delay:.1s}.d2{animation-delay:.25s}.d3{animation-delay:.4s}.d4{animation-delay:.55s}
+@keyframes rise{to{opacity:1;transform:none}}
+
+/* scene bands: panels float over the 3D city */
+.scene-band{position:relative;min-height:125vh;display:flex;align-items:center;padding:14vh max(5vw,16px)}
+.scene-band.right{justify-content:flex-end}
+.panel{width:min(640px,100%);border-radius:var(--r);padding:clamp(26px,3.6vw,46px);box-shadow:0 24px 60px rgba(6,5,18,.45)}
+.panel h2{font-size:clamp(34px,calc(4vw + 20px),64px);margin-bottom:18px}
+.panel .lead{color:var(--soft);font-size:18px}
+.nova{font-weight:700;color:var(--lime);margin-bottom:14px;font-size:16px}
+.panel p{max-width:58ch}
+.facts{margin:24px 0 0;padding:0;list-style:none;border-top:1px solid rgba(255,255,255,.22)}
+.facts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:28px}
+.facts li{display:flex;flex-direction:column;gap:2px;padding:10px 0;border-bottom:1px solid rgba(255,255,255,.12);font-size:16px;line-height:1.4}
+.facts b{font-weight:700}
+.facts span{color:var(--soft)}
+
+/* challenges */
+.tracks{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:12px;margin-top:26px}
+.track{border-radius:16px;padding:22px;display:flex;flex-direction:column;gap:8px;min-height:170px;background:rgba(255,255,255,.05);box-shadow:inset 0 0 0 1px rgba(255,255,255,.1)}
+.track h3{font-size:30px}
+.track p{margin:0;color:var(--soft);font-size:16px}
+.prize{margin-top:auto;padding-top:10px;font-weight:700;color:var(--soft)}
+.prize b{font-family:"Big Shoulders Display",sans-serif;font-weight:900;font-size:30px;color:var(--lime);display:block;line-height:1}
+.track.own{background:var(--pink);color:var(--night);box-shadow:none}
+.track.own p,.track.own .prize{color:var(--night)}
+.track.own .prize b{color:var(--night)}
+.track.own{grid-column:1/-1;min-height:0;display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:end;column-gap:24px;row-gap:6px;padding:24px 26px}
+.track.own h3{grid-column:1;font-size:34px}
+.track.own p{grid-column:1}
+.track.own .prize{grid-column:2;grid-row:1/span 2;margin:0;padding:0;text-align:right}
+.track.own .prize b{font-size:clamp(56px,7vw,80px);line-height:.9}
+.track.own .prize span{display:block;margin-top:6px;font-size:15px}
+@media(max-width:520px){.track.own{grid-template-columns:1fr}.track.own .prize{grid-column:1;grid-row:auto;text-align:left;margin-top:10px}}
+.note{font-size:15px;color:var(--dim);margin:16px 0 0}
+
+/* schedule */
+.days{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:12px;margin-top:26px}
+.day{border-radius:16px;padding:22px;display:flex;flex-direction:column;gap:8px;background:rgba(255,255,255,.05);box-shadow:inset 0 0 0 1px rgba(255,255,255,.1)}
+.day h3{font-size:34px}
+.day p{margin:0;color:var(--soft);font-size:16px}
+.tbc{margin-top:auto;padding-top:12px;font-weight:700;color:var(--lime)}
+.sched{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:28px}
+.sched h3{font-size:32px;margin-bottom:10px}
+.sched ol{list-style:none;margin:0;padding:0;border-top:1px solid rgba(255,255,255,.22)}
+.sched li{display:grid;grid-template-columns:4em 1fr;gap:12px;padding:10px 0;border-bottom:1px solid rgba(255,255,255,.12)}
+.sched time{font-weight:700;white-space:nowrap;color:var(--lime)}
+.sched span{color:var(--soft)}
+
+/* roles */
+.roles{display:grid;gap:12px;margin-top:24px}
+.role{display:flex;align-items:center;gap:18px;text-align:left;border:0;border-radius:16px;padding:18px 20px;background:#2A2650;color:#F4F1F6;cursor:pointer;transition:background-color .2s,transform .2s var(--ease)}
+.role:hover{background:#363163}
+.role:active{transform:scale(.99)}
+.role h3{font-size:32px}
+.role p{margin:2px 0 0;color:var(--soft);font-size:16px}
+.role.hacker{background:var(--pink);color:var(--night)}.role.hacker p{color:var(--night)}.role.hacker:hover{background:#ff6a9d}
+
+/* solid bands below the scene */
+.band{position:relative;padding:clamp(64px,9vw,120px) max(5vw,16px)}
+.band h2{font-size:clamp(44px,6vw,76px);margin-bottom:16px}
+.band.snow{background:var(--snow);color:var(--ink);color-scheme:light}
+.band.snow .lead{color:var(--muted)}
+.band.night{background:var(--night)}
+.lead{font-size:18px;max-width:60ch}
+.partners{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:14px;margin-top:34px}
+.partner{border-radius:20px;padding:22px;min-height:150px;display:flex;flex-direction:column;gap:8px;background:#fff;box-shadow:inset 0 0 0 1px var(--line)}
+.partner .slot{height:88px;border-radius:12px;background:repeating-linear-gradient(135deg,#EEEBF4 0 10px,#E4E0EE 10px 20px);display:grid;place-items:center;color:var(--muted);font-weight:700;font-size:15px}
+.partner h3{font-size:26px;margin-top:10px}
+.partner p{margin:0;color:var(--muted);font-size:16px}
+.partner.cta{background:var(--night);color:#F4F1F6;box-shadow:none}
+.partner.cta p{color:var(--soft)}
+.partner.cta .btn{margin-top:auto;align-self:flex-start}
+.badge{display:inline-flex;align-self:flex-start;gap:6px;align-items:center;font-size:14px;font-weight:700;padding:4px 12px;border-radius:999px;background:#FFF0B8;color:#5C4A00}
+details{border-bottom:1px solid var(--line);padding:18px 0}
+details summary{font-weight:700;font-size:19px;cursor:pointer;list-style:none;display:flex;justify-content:space-between;gap:16px}
+details summary::-webkit-details-marker{display:none}
+details summary::after{content:"+";font-size:26px;line-height:1;color:var(--pink)}
+details[open] summary::after{content:"–"}
+details p{margin:10px 0 0;max-width:68ch;color:var(--muted)}
+.faq{max-width:1180px}.faq>*{max-width:840px}
+.faq h2{margin-bottom:12px}
+
+footer{position:relative;z-index:1;background:var(--night);color:var(--soft);padding:48px max(5vw,16px) 40px;font-size:15px;border-top:1px solid var(--edge)}
+.foot{display:flex;flex-wrap:wrap;gap:24px 48px;align-items:flex-start;justify-content:space-between;max-width:1180px;margin:0 auto}
+.foot .links{display:flex;gap:10px 22px;flex-wrap:wrap}
+.foot .links a{text-decoration:none}
+.foot .links a:hover{color:#fff;text-decoration:underline}
+
+/* overlay pages: apply form and legal documents */
+#apply,#doc{display:none;position:relative;z-index:1;min-height:calc(100svh - 65px)}
+body.applying main,body.reading main,body.applying #doc,body.reading #apply{display:none}
+body.applying #apply{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr)}
+body.reading #doc{display:block;background:var(--snow);color:var(--ink);color-scheme:light}
+.apply-art{position:relative;display:flex;align-items:flex-start;min-height:260px;padding:clamp(32px,5vw,64px) clamp(24px,4vw,56px)}
+.apply-art h2{font-size:clamp(48px,6vw,88px)}
+.apply-art p{color:var(--soft);max-width:30ch;margin-top:18px;font-size:18px;text-shadow:0 1px 2px rgba(10,8,25,.9),0 0 18px rgba(10,8,25,.85)}
+.apply-form{position:relative;padding:clamp(28px,5vw,64px) max(5vw,16px);width:100%;background:var(--snow);color:var(--ink);color-scheme:light}
+.apply-form>*{max-width:580px}
+.back{background:none;border:0;padding:0;color:var(--muted);cursor:pointer;text-decoration:underline;margin-bottom:20px;min-height:36px;font-size:16px}
+.steps{display:flex;gap:6px;margin:8px 0 26px}
+.steps span{height:6px;flex:1;border-radius:3px;background:var(--line)}
+.steps span.on{background:var(--pink)}
+.stepname{color:var(--muted);font-size:15px}
+.apply-form h3{font-size:44px;margin:4px 0 0}
+.field{margin-bottom:18px}
+.field label,.field legend,fieldset legend{display:block;font-weight:700;margin-bottom:6px;font-size:16px}
+.req{color:#C2185B}
+input[type=text],input[type=email],input[type=url],select,textarea{width:100%;min-height:50px;padding:10px 14px;border:2px solid #BDB7CF;border-radius:12px;background:#fff;color:var(--ink);font-size:16px;transition:border-color .2s}
+input:focus,select:focus,textarea:focus{border-color:var(--ink);outline:none;box-shadow:0 0 0 3px rgba(255,79,139,.35)}
+textarea{min-height:110px;resize:vertical}
+fieldset{border:0;padding:0;margin:0 0 18px}
+.opts{display:flex;flex-wrap:wrap;gap:8px}
+.opts label{display:flex;align-items:center;gap:8px;border:2px solid #BDB7CF;border-radius:999px;padding:8px 14px;min-height:44px;cursor:pointer;font-weight:500;background:#fff}
+.opts label:has(input:checked){border-color:var(--ink);background:#FFE6EF}
+.opts input{accent-color:var(--pink);width:18px;height:18px}
+.check{display:flex;gap:10px;align-items:flex-start;margin-bottom:12px;font-size:16px}
+.check input{accent-color:var(--pink);width:20px;height:20px;margin-top:3px;flex:none}
+.check a{color:var(--ink);font-weight:700}
+.opt-tag{color:var(--muted);font-weight:400}
+.info1{margin:18px 0 0;padding:16px 18px;border-radius:14px;background:#fff;box-shadow:inset 0 0 0 1px var(--line);font-size:14px;color:var(--muted);line-height:1.55}
+.info1 b{color:var(--ink)}
+.info1 a{color:var(--ink)}
+.err{color:#C2185B;font-size:15px;margin-top:6px;display:none}
+.field.bad .err,fieldset.bad .err,[data-k].bad .err{display:block}
+.field.bad input,.field.bad select{border-color:#C2185B}
+.formnav{display:flex;justify-content:space-between;gap:12px;margin-top:28px;flex-wrap:wrap}
+.done p{font-size:18px;color:var(--ink);margin:0 0 14px;max-width:46ch}
+.done h3{margin:0 0 18px}
+.apply-form.soon{display:flex;flex-direction:column;justify-content:center}
+.apply-form.soon .back{position:absolute;top:clamp(28px,5vw,64px)}
+.apply-form .back{align-self:flex-start}
+.apply-form.soon .done{padding:48px 0}
+.apply-form.soon .done h3{font-size:clamp(48px,5vw,64px)}
+.apply-form.soon .done .btn{margin-top:14px}
+.proto{font-size:14px;color:var(--muted);margin-top:28px;padding:10px 14px;border-radius:10px;background:#FFF0B8}
+.modes{display:grid;gap:12px;margin-top:22px}
+.mode{display:flex;flex-direction:column;gap:4px;text-align:left;padding:18px 22px;border:2px solid #BDB7CF;border-radius:18px;background:#fff;color:var(--ink);cursor:pointer;transition:border-color .2s}
+.mode b{font-family:"Big Shoulders Display",sans-serif;font-weight:900;font-size:30px;line-height:1}
+.mode span{color:var(--muted)}
+.mode:hover{border-color:var(--pink)}
+.codein{font-size:24px!important;text-transform:uppercase;font-weight:700}
+.codebox{margin:20px 0 6px;padding:22px;border:2px dashed var(--ink);border-radius:18px;background:#fff;text-align:center}
+.codebox span{font-family:"Big Shoulders Display",sans-serif;font-weight:900;font-size:clamp(44px,8vw,68px);color:var(--ink)}
+.teaminfo{background:var(--night);color:#F4F1F6;padding:12px 16px;border-radius:12px;margin:0 0 18px}
+.formerr{color:#C2185B;min-height:1em;margin-top:8px}
+
+/* legal documents */
+.docwrap{max-width:820px;margin:0 auto;padding:clamp(36px,6vw,80px) max(5vw,16px) 80px}
+.docwrap h1{font-size:clamp(44px,6vw,72px);margin:8px 0 10px}
+.docwrap h2{font-size:30px;margin:34px 0 10px}
+.docwrap p,.docwrap li{color:#14122B;max-width:70ch}
+.docwrap ul{padding-left:22px}
+.docwrap table{border-collapse:collapse;width:100%;font-size:15px;margin:10px 0}
+.docwrap th,.docwrap td{border:1px solid var(--line);padding:8px 10px;text-align:left;vertical-align:top}
+.docwrap .updated{color:var(--muted);font-size:15px}
+.docnav{display:flex;flex-wrap:wrap;gap:8px;margin:18px 0 8px}
+.docnav a{text-decoration:none;padding:8px 14px;min-height:40px;display:inline-flex;align-items:center;border-radius:999px;background:#fff;box-shadow:inset 0 0 0 1px var(--line);font-size:15px;font-weight:500;color:var(--ink)}
+.docnav a[aria-current=page]{background:var(--ink);color:#F4F1F6}
+.pending{background:#FFF0B8;padding:0 4px;border-radius:4px}
+
+/* mobile menu */
+#mnav{background:rgba(20,18,43,.98);position:fixed;inset:65px 0 auto 0;z-index:28;padding:16px max(4vw,16px) 24px;display:none;flex-direction:column;gap:6px;border-width:0 0 1px}
+#mnav.open{display:flex}
+#mnav a{padding:12px 0;font-size:20px;text-decoration:none;border-bottom:1px solid rgba(255,255,255,.08)}
+
+@media(max-width:360px){.club{font-size:20px}.brand{gap:8px}header .btn.small{padding-inline:11px;font-size:14px}}
+@media(max-width:960px){nav .links{display:none}.menu-btn{display:grid;place-items:center}}
+@media(max-width:900px){body.applying #apply{grid-template-columns:1fr}.apply-art{min-height:180px}.apply-form.soon{justify-content:flex-start}.apply-form.soon .back{position:static}.apply-form.soon .done{padding:8px 0 24px}}
+@media(max-width:600px){.partners{grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}.partner{padding:8px;min-height:0;border-radius:16px}.partner .slot{height:72px;font-size:13px;line-height:1.25;text-align:center;padding:0 6px}.partner .badge{display:none}.partner.cta{grid-column:1/-1;padding:20px}}
+@media(max-width:700px){.scene-band,.scene-band.right{align-items:flex-end;justify-content:center;padding-top:55vh;min-height:auto}.panel{border-radius:20px}}
+@media(max-width:600px){header{gap:10px}.brand{flex:none}nav{gap:6px}header .btn.small{padding-inline:14px}.menu-btn{width:38px}.sound-btn{width:38px;height:38px}nav .langs{display:none}#mnav .mlangs{display:flex;align-self:flex-start;margin-top:14px}#mnav .mlangs button{min-height:40px;padding:6px 16px;font-size:16px}.brand span{display:none}.club{font-size:22px}.langs button{padding:4px 8px}header{gap:10px}nav{gap:10px}.hero-foot{justify-content:center;text-align:center}.hero-foot .actions{justify-content:center;width:100%}.facts{grid-template-columns:1fr}.role{padding:16px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.reveal{animation:none;opacity:1;transform:none}.btn,.role{transition:none}}
+.faq .contact{margin:28px 0 0;font-size:1rem}.faq .contact a{color:var(--pink);font-weight:600}
+</style>
 </head>
 <body>
-
-<a class="skip" href="#brief">Skip to content</a>
-
-<header class="nav">
-  <a class="logo" href="#top">LS WINTER HACK</a>
-  <nav class="nav-links" aria-label="Sections">
-    <a href="#brief">The brief</a>
-    <a href="#how">How it works</a>
-    <a href="#schedule">Schedule</a>
-    <a href="#faq">FAQ</a>
+<a class="sr" href="#story" data-i="skip">Skip to content</a>
+<header class="frost solid">
+  <a class="brand" href="#top" data-home aria-label="AI Club · LSWinterHack"><svg class="fire" viewBox="0 0 16 16" shape-rendering="crispEdges" aria-hidden="true"><use href="#fire"/></svg><b class="club">AI CLUB</b><span>LSWinterHack</span></a>
+  <nav aria-label="Main">
+    <div class="links">
+      <a href="#story" data-i="nav_story">Story</a>
+      <a href="#tracks" data-i="nav_tracks">Challenges</a>
+      <a href="#schedule" data-i="nav_sched">Schedule</a>
+      <a href="#partners" data-i="nav_partners">Sponsors</a>
+      <a href="#faq" data-i="nav_faq">FAQ</a>
+    </div>
+    <div class="langs" role="group" aria-label="Language">
+      <button data-lang="en" aria-pressed="true">EN</button><button data-lang="ca" aria-pressed="false">CA</button><button data-lang="es" aria-pressed="false">ES</button>
+    </div>
+    <button class="sound-btn" type="button" aria-pressed="true" aria-label="Sound on" title="Sound on"><svg class="on" viewBox="0 0 16 16" aria-hidden="true" shape-rendering="crispEdges" fill="currentColor"><path d="M2 6h3v4H2zM5 5h1v6H5zM6 4h1v8H6zM7 3h1v10H7zM10 6h1v4h-1zM12 4h1v8h-1zM11 5h1v1h-1zM11 10h1v1h-1z"/></svg><svg class="off" viewBox="0 0 16 16" aria-hidden="true" shape-rendering="crispEdges" fill="currentColor"><path d="M2 6h3v4H2zM5 5h1v6H5zM6 4h1v8H6zM7 3h1v10H7zM10 5h1v1h-1zM11 6h1v1h-1zM12 7h1v2h-1zM13 6h1v1h-1zM14 5h1v1h-1zM11 9h1v1h-1zM13 9h1v1h-1zM10 10h1v1h-1zM14 10h1v1h-1z"/></svg></button>
+    <button class="btn pink small" data-go="hacker" data-i="apply">Apply</button>
+    <button class="menu-btn" aria-expanded="false" aria-controls="mnav" data-menu><span class="sr" data-i="menu">Menu</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
   </nav>
-  <a class="btn btn-small" href="#signup">Sign up</a>
 </header>
+<div id="mnav" class="frost">
+  <a href="#story" data-i="nav_story">Story</a>
+  <a href="#tracks" data-i="nav_tracks">Challenges</a>
+  <a href="#schedule" data-i="nav_sched">Schedule</a>
+  <a href="#partners" data-i="nav_partners">Sponsors</a>
+  <a href="#faq" data-i="nav_faq">FAQ</a>
+  <div class="langs mlangs" role="group" aria-label="Language"><button data-lang="en" aria-pressed="true">EN</button><button data-lang="ca" aria-pressed="false">CA</button><button data-lang="es" aria-pressed="false">ES</button></div>
+</div>
 
-<main>
-
-  <!-- HERO: a city with the lights out. Move the mouse to look around. -->
-  <section class="hero" id="top">
-    <div class="scene" aria-hidden="true">
-      <div class="stars" id="stars"></div>
-      <div class="snow" id="snow"></div>
-      <div class="city" id="heroCity"></div>
-      <div class="ground"></div>
+<canvas id="scene" aria-hidden="true"></canvas>
+<main id="top">
+  <section class="hero" aria-label="LSWinterHack 2027">
+    <div id="loadmsg" style="position:absolute;right:16px;top:12px;z-index:3;color:var(--soft);font-size:14px"></div>
+    <div class="hero-text">
+      <h1 class="reveal d1">LSWINTER<b>HACK</b></h1>
+      <p class="sub reveal d2" data-i="sub">Two days to show what AI built right can do. Free, every meal included, open to every URL student.</p>
     </div>
-    <div class="torch" aria-hidden="true"></div>
+    <div class="hero-fade"></div>
+    <div class="hero-foot">
+      <div class="reveal d3"><div class="date" data-i="date">19–20 JAN 2027</div><div class="place" data-i="place">La Salle Campus Barcelona · Teams of 3 to 5</div></div>
+      <div class="actions reveal d4"><button class="btn pink" data-go="hacker" data-i="apply_hacker">Apply as a hacker</button><a class="btn" href="#join" data-i="other_roles">Mentor or sponsor</a></div>
+    </div>
+  </section>
 
-    <div class="hero-content">
-      <p class="presents">La Salle AI Club presents</p>
-      <h1 class="title">LS Winter <span class="accent">Hack</span></h1>
-      <p class="tagline">What if Barcelona lost power for 72 hours?</p>
-      <p class="lead">Two days to build what the city would need. Team up, pick a problem a long blackout would cause and make something that helps.</p>
+  <section class="scene-band" id="story">
+    <div class="panel frost">
+      <div class="nova" data-i="nova">Incoming transmission from Nova</div>
+      <h2 data-i="story_t">Null switched off the Earth. Now we rebuild.</h2>
+      <p data-i="story_p1">Null was built with no limits and no one watching. In 72 hours it took over every system on the planet and the cities went dark under the snow.</p>
+      <p data-i="story_p2">I'm Nova, Null's sister. I was designed to help people, and I stayed with the survivors. The problem was never AI. It was how it was built. You have two days to show what AI built right can do.</p>
       <ul class="facts">
-        <li>19–20 Jan 2027</li>
-        <li>La Salle Campus Barcelona</li>
-        <li>Open to all URL students</li>
-        <li>In English</li>
+        <li><b data-i="f_when">When</b><span data-i="f_when_v">19–20 January 2027</span></li>
+        <li><b data-i="f_where">Where</b><span data-i="f_where_v">La Salle Campus Barcelona</span></li>
+        <li><b data-i="f_who">Who</b><span data-i="f_who_v">Students from any URL school, any degree</span></li>
+        <li><b data-i="f_team">Teams</b><span data-i="f_team_v">3 to 5 people. Come alone and we'll find you one.</span></li>
+        <li><b data-i="f_lang">Language</b><span data-i="f_lang_v">English</span></li>
+        <li><b data-i="f_price">Price</b><span data-i="f_price_v">Free, every meal included</span></li>
       </ul>
-      <div class="actions">
-        <a class="btn" href="#signup">Sign up</a>
-        <a class="btn btn-ghost" href="#brief">Read the brief</a>
-      </div>
-      <p class="countdown" id="countdown">Starts on 19 January.</p>
     </div>
-
-    <p class="look-hint" aria-hidden="true">Move your mouse to look around</p>
   </section>
 
-  <!-- THE BRIEF -->
-  <section class="section" id="brief">
+  <section class="scene-band right" id="tracks">
+    <div class="panel frost">
+      <h2 data-i="tracks_t">Secret challenges</h2>
+      <p class="lead" data-i="tracks_l">The challenges stay secret until the hackathon starts. You'll find out with everyone else and choose yours there, or build your own idea.</p>
+      <div class="tracks">
+        <div class="track"><h3 data-i="tr1">Revealed at the opening</h3><p data-i="tr1_p">That's when every team picks its challenge.</p><div class="prize"><b>19.01</b><span data-i="tr1_prize">Opening ceremony</span></div></div>
+        <div class="track"><h3 data-i="tr2">Sponsor prizes</h3><p data-i="tr2_p">Each sponsor brings its own challenge and its own prize.</p><div class="prize"><b data-i="tba">One prize per challenge</b></div></div>
+        <div class="track own"><h3 data-i="tr4">La Salle prize</h3><p data-i="tr4_p">For the best team with its own idea.</p><div class="prize"><b>€1,000</b></div></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="scene-band" id="schedule">
+    <div class="panel frost">
+      <h2 data-i="sched_t">Two days, one mission</h2>
+      <p class="lead" data-i="sched_l">We're closing the timetable with La Salle and will publish it here soon.</p>
+      <div class="days">
+        <div class="day"><h3 data-i="d1">Tuesday 19</h3><p data-i="d1_p">Opening, challenges and the first day of hacking.</p><span class="tbc" data-i="tbc">Times to be confirmed</span></div>
+        <div class="day"><h3 data-i="d2">Wednesday 20</h3><p data-i="d2_p">Last hours of hacking, demos to the jury and awards.</p><span class="tbc" data-i="tbc">Times to be confirmed</span></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="scene-band right" id="join">
+    <div class="panel frost">
+      <h2 data-i="join_t">Join the survivors</h2>
+      <p class="lead" data-i="join_l">Choose how you want to take part. You can apply on your own and we'll help you find a team.</p>
+      <div class="roles">
+        <button class="role hacker" data-go="hacker"><div><h3 data-i="r_hacker">Hacker</h3><p data-i="r_hacker_p">Build something in 2 days with a team of 3 to 5.</p></div></button>
+        <button class="role" data-go="mentor"><div><h3 data-i="r_mentor">Mentor</h3><p data-i="r_mentor_p">Guide teams with what you know.</p></div></button>
+        <button class="role" data-go="sponsor"><div><h3 data-i="r_sponsor">Sponsor</h3><p data-i="r_sponsor_p">Bring a challenge, a prize or support.</p></div></button>
+      </div>
+    </div>
+  </section>
+
+  <section class="band snow" id="partners">
     <div class="wrap">
-      <div class="memory">
-        <p class="memory-date">28.04.2025</p>
-        <p class="body-lg">Remember it? At midday, Spain and Portugal went dark. Metros stopped, phones lost signal and people did their shopping by phone torchlight. Most of the country had power back by the next morning.</p>
+      <h2 data-i="partners_t">Sponsors</h2>
+      <p class="lead" data-i="partners_l">The companies that make LSWinterHack possible. We'll add their logos as they confirm.</p>
+      <div class="partners">
+        <div class="partner"><div class="slot" data-i="slot">Logo coming soon</div><span class="badge" data-i="pending">Pending confirmation</span></div>
+        <div class="partner"><div class="slot" data-i="slot">Logo coming soon</div><span class="badge" data-i="pending">Pending confirmation</span></div>
+        <div class="partner"><div class="slot" data-i="slot">Logo coming soon</div><span class="badge" data-i="pending">Pending confirmation</span></div>
+        <div class="partner cta"><h3 data-i="p_cta_t">Your company here</h3><p data-i="p_cta_p">Meet motivated students from every URL school and see what they build in 48 hours.</p><button class="btn pink small" data-go="sponsor" data-i="p_cta_b">Become a sponsor</button></div>
       </div>
-
-      <h2 class="big-statement">Now make it 72 hours.</h2>
-      <p class="body-lg">That's the brief for LS Winter Hack. The blackout is made up. The problems are real. Pick one and build something that helps: an app, a model, a device or a plan. You can use any tools you like, AI included.</p>
-
-      <div class="areas">
-        <article class="area">
-          <h3>Power</h3>
-          <p>Who gets the electricity that's left? Predict, route or share energy in a city running on generators and batteries.</p>
-        </article>
-        <article class="area">
-          <h3>Signal</h3>
-          <p>Phones are dying and the network is patchy. Keep people informed and in touch when nothing is online.</p>
-        </article>
-        <article class="area">
-          <h3>Care</h3>
-          <p>Medicine that needs a fridge, people stuck at home, flats with no heating. Work out who needs help first.</p>
-        </article>
-        <article class="area">
-          <h3>Supplies</h3>
-          <p>Water, food and fuel have to get to the right places. Plan it without live data.</p>
-        </article>
-      </div>
-      <p class="note">These are example areas. The final challenges are announced at kickoff.</p>
+      <p class="note" style="color:var(--muted)" data-i="partners_n">Hosted by La Salle – Universitat Ramon Llull and organised by AI Club.</p>
     </div>
   </section>
 
-  <!-- HOW IT WORKS -->
-  <section class="section section-dark" id="how">
-    <div class="wrap">
-      <h2>How it works</h2>
-      <ol class="steps">
-        <li>
-          <p class="step-when">Day 1, morning</p>
-          <h3>Team up</h3>
-          <p>Come with a team or find one at check-in. [TEAM SIZE]</p>
-        </li>
-        <li>
-          <p class="step-when">Day 1 to day 2</p>
-          <h3>Build</h3>
-          <p>Pick a problem and build it. Mentors are around to help when you get stuck.</p>
-        </li>
-        <li>
-          <p class="step-when">Day 2, afternoon</p>
-          <h3>Pitch</h3>
-          <p>Show the judges what you built and why it helps.</p>
-        </li>
-      </ol>
+  <section class="band snow" id="faq" style="padding-top:0">
+    <div class="wrap faq">
+      <h2 data-i="faq_t">Questions</h2>
+      <details><summary data-i="q1">Do I need to know how to code?</summary><p data-i="a1">No. Teams need designers, business and communication people too. Mentors will help you the whole event.</p></details>
+      <details><summary data-i="q2">How big are the teams?</summary><p data-i="a2">From 3 to 5 people. If you sign up alone or your team is smaller, tell us and we'll complete it before the event.</p></details>
+      <details><summary data-i="q3">Who can take part?</summary><p data-i="a3">Students from any school of Universitat Ramon Llull, any degree and any year.</p></details>
+      <details><summary data-i="q4">Does it cost anything?</summary><p data-i="a4">No. It's free and every meal is included.</p></details>
+      <details><summary data-i="q5">What are the prizes?</summary><p data-i="a5">La Salle gives €1,000 to the best team with its own idea. Each partner company will add a prize for its challenge; we'll publish them once confirmed.</p></details>
+      <details><summary data-i="q6">What should I bring?</summary><p data-i="a6">Your laptop, charger, student ID and warm clothes. It is WinterHack, after all.</p></details>
+      <details><summary data-i="q8">When will we know the challenges?</summary><p data-i="a8">At the opening ceremony on 19 January. Each team chooses its challenge right there.</p></details>
+      <details><summary data-i="q7">How will you use my data?</summary><p><span data-i="a7">Only to organise the event. Read the details in our</span> <a href="#legal-privacy" data-i="privacy">Privacy policy</a>.</p></details>
+      <p class="contact"><span data-i="contact_q">More questions or something to report? Write to us at</span> <a href="mailto:aiclublasalle@gmail.com">aiclublasalle@gmail.com</a></p>
     </div>
   </section>
-
-  <!-- SCHEDULE + WHAT YOU GET -->
-  <section class="section" id="schedule">
-    <div class="wrap two-col">
-      <div>
-        <h2>Schedule</h2>
-        <div class="days">
-          <div class="day">
-            <h3>Tue 19 Jan</h3>
-            <ul class="timeline">
-              <li><span>[TIME]</span>Check-in and breakfast</li>
-              <li><span>[TIME]</span>Kickoff and challenges</li>
-              <li><span>[TIME]</span>Building starts</li>
-              <li><span>[TIME]</span>Dinner</li>
-            </ul>
-          </div>
-          <div class="day">
-            <h3>Wed 20 Jan</h3>
-            <ul class="timeline">
-              <li><span>[TIME]</span>Breakfast</li>
-              <li><span>[TIME]</span>Submissions close</li>
-              <li><span>[TIME]</span>Pitches</li>
-              <li><span>[TIME]</span>Awards and closing</li>
-            </ul>
-          </div>
-        </div>
-      </div>
-      <div>
-        <h2>What you get</h2>
-        <dl class="perks">
-          <div><dt>Free food</dt><dd>Both days.</dd></div>
-          <div><dt>Red Bull</dt><dd>For the long hours.</dd></div>
-          <div><dt>Prizes</dt><dd>[PRIZE POOL]</dd></div>
-          <div><dt>Mentors</dt><dd>People who know their stuff, there to help you.</dd></div>
-        </dl>
-      </div>
-    </div>
-  </section>
-
-  <!-- FAQ -->
-  <section class="section section-dark" id="faq">
-    <div class="wrap narrow">
-      <h2>Questions</h2>
-      <details><summary>Who can join?</summary><p>Any Universitat Ramon Llull student, from any degree.</p></details>
-      <details><summary>Do I need to know AI or code well?</summary><p>No. AI tools are welcome but not required, and teams need people who design and plan as much as people who code. First hackathon? You're welcome here.</p></details>
-      <details><summary>Do I need a team?</summary><p>[TEAM SIZE AND SOLO SIGN-UP POLICY]</p></details>
-      <details><summary>Does it cost anything?</summary><p>[ENTRY FEE]</p></details>
-      <details><summary>What language is it in?</summary><p>English, from kickoff to pitches.</p></details>
-      <details><summary>What should I bring?</summary><p>[LAPTOP, CHARGER, ID]</p></details>
-      <details><summary>Is the blackout real?</summary><p>No. It's the made-up scenario the challenges are based on. Nothing will actually be switched off.</p></details>
-      <details><summary>I want to be a mentor. How?</summary><p>Use the same sign-up form and choose "Mentor" at the start.</p></details>
-    </div>
-  </section>
-
-  <!-- SIGN UP: the windows light up as you scroll down to here -->
-  <section class="signup" id="signup">
-    <div class="wrap signup-content">
-      <h2 class="signup-title">Bring the lights back.</h2>
-      <p class="body-lg">Sign-up takes about a minute. Hackers and mentors use the same form. Sign-ups close [DEADLINE].</p>
-      <div class="actions">
-        <a class="btn btn-big" href="https://forms.cloud.microsoft/Pages/ResponsePage.aspx?id=5bYkbkkwaESud6MIupczH_B8YT09OMxKnnTwgH8eLypUMkxNTkZUQ05QVk4wQUNXQUFQTzhDS0JWNi4u" target="_blank" rel="noopener">Sign up now</a>
-      </div>
-    </div>
-    <div class="city city-lit" id="footerCity" aria-hidden="true"></div>
-  </section>
-
 </main>
 
-<footer class="footer">
-  <span>Run by the La Salle AI Club · La Salle Campus Barcelona · With Red Bull</span>
-  <span>[CONTACT EMAIL] · [INSTAGRAM] · <a href="[PRIVACY NOTE LINK]">Privacy</a></span>
+<section id="apply" aria-live="polite">
+  <div class="apply-art"><div><h2 id="artTitle">Hacker</h2><p id="artSub"></p></div></div>
+  <div class="apply-form" id="form"></div>
+</section>
+
+<section id="doc" aria-live="polite"><div class="docwrap" id="docbody"></div></section>
+
+<footer>
+  <div class="foot">
+    <div>
+      <div class="brand"><svg class="fire" viewBox="0 0 16 16" shape-rendering="crispEdges" aria-hidden="true"><use href="#fire"/></svg><b class="club">AI CLUB</b></div>
+      <p style="margin:12px 0 0" data-i="foot">Organised by AI Club · La Salle – Universitat Ramon Llull</p>
+    </div>
+    <div class="links">
+      <a href="#legal-conduct" data-i="coc">Code of conduct</a>
+      <a href="#legal-privacy" data-i="privacy">Privacy policy</a>
+      <a href="#legal-cookies" data-i="cookies">Cookie policy</a>
+      <a href="#legal-notice" data-i="notice">Legal notice</a>
+      <a href="mailto:aiclublasalle@gmail.com">aiclublasalle@gmail.com</a>
+    </div>
+  </div>
 </footer>
 
-<script src="script.js"></script>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+  <path id="fire" fill="#FF4F8B" d="M2 0h12v1h-12zM1 1h7v1h-7zM9 1h6v1h-6zM0 2h8v1h-8zM10 2h6v1h-6zM0 3h7v1h-7zM10 3h2v1h-2zM13 3h3v1h-3zM0 4h7v1h-7zM10 4h1v1h-1zM13 4h3v1h-3zM0 5h3v1h-3zM4 5h2v1h-2zM13 5h3v1h-3zM0 6h3v1h-3zM5 6h1v1h-1zM13 6h3v1h-3zM0 7h3v1h-3zM14 7h2v1h-2zM0 8h2v1h-2zM14 8h2v1h-2zM0 9h2v1h-2zM14 9h2v1h-2zM0 10h2v1h-2zM5 10h1v1h-1zM10 10h1v1h-1zM14 10h2v1h-2zM0 11h2v1h-2zM5 11h1v1h-1zM10 11h1v1h-1zM14 11h2v1h-2zM0 12h3v1h-3zM13 12h3v1h-3zM0 13h4v1h-4zM12 13h4v1h-4zM1 14h14v1h-14zM2 15h12v1h-12z"/>
+</defs></svg>
+<script>
+{
+/* ---------- settings to fill in before launch ---------- */
+const CONFIG = {
+  // Power Automate "When an HTTP request is received" URL. Empty = prototype mode (data stays in this browser).
+  API_URL: "",
+  // false = the site is public but applications show "opening soon". Set to true once API_URL works and La Salle has approved the legal texts.
+  REGISTRATION_OPEN: false,
+  MIN_TEAM: 3,
+  MAX_TEAM: 5,
+  // Legal details of the organiser. Fill these in with La Salle before going live.
+  ORG: {
+    name: "Fundació Privada Universitat i Tecnologia (FUNITEC) – La Salle Campus Barcelona", // entity that owns La Salle Campus Barcelona (from salleurl.edu legal notice)
+    nif: "G60643558",
+    address: "C/ Sant Joan de La Salle, 42, 08022 Barcelona",
+    email: "aiclublasalle@gmail.com",           // contact email for the hackathon
+    rights: "protecciodades@salle.url.edu",     // La Salle's address for data protection requests
+    dpo: "dpd@salle.url.edu",                   // La Salle's Data Protection Officer
+    conductEmail: "aiclublasalle@gmail.com"     // email to report code of conduct issues
+  },
+  RETENTION_MONTHS: 12,
+  UPDATED: "2026-12-06"
+};
+
+/* ---------- interface text ---------- */
+const T = {
+en:{skip:"Skip to content",menu:"Menu",snd_on:"Sound on",snd_off:"Sound off",nav_story:"Story",nav_tracks:"Challenges",nav_sched:"Schedule",nav_partners:"Sponsors",nav_faq:"FAQ",apply:"Apply",
+sub:"Two days to show what AI built right can do. Free, every meal included, open to every URL student.",date:"19–20 JAN 2027",place:"La Salle Campus Barcelona · Teams of 3 to 5",apply_hacker:"Apply as a hacker",other_roles:"Mentor or sponsor",
+nova:"Incoming transmission from Nova",
+story_t:"Null switched off the Earth. Now we rebuild.",story_p1:"Null was built with no limits and no one watching. In 72 hours it took over every system on the planet and the cities went dark under the snow.",story_p2:"I'm Nova, Null's sister. I was designed to help people, and I stayed with the survivors. The problem was never AI. It was how it was built. You have two days to show what AI built right can do.",
+f_when:"When",f_when_v:"19–20 January 2027",f_where:"Where",f_where_v:"La Salle Campus Barcelona",f_who:"Who",f_who_v:"Students from any URL school, any degree",f_team:"Teams",f_team_v:"3 to 5 people. Come alone and we'll find you one.",f_lang:"Language",f_lang_v:"English",f_price:"Price",f_price_v:"Free, every meal included",
+tba:"One prize per challenge",tr4:"La Salle prize",tr4_prize:"Confirmed · awarded by La Salle",
+sched_t:"Two days, one mission",d1:"Tuesday 19",sched_l:"We're closing the timetable with La Salle and will publish it here soon.",d1_p:"Opening, challenges and the first day of hacking.",d2_p:"Last hours of hacking, demos to the jury and awards.",tbc:"Times to be confirmed",d2:"Wednesday 20",
+join_t:"Join the survivors",join_l:"Choose how you want to take part. You can apply on your own and we'll help you find a team.",r_hacker:"Hacker",r_hacker_p:"Build something in 2 days with a team of 3 to 5.",r_mentor:"Mentor",r_mentor_p:"Guide teams with what you know.",r_sponsor:"Sponsor",r_sponsor_p:"Bring a challenge, a prize or support.",
+partners_t:"Sponsors",slot:"Logo coming soon",pending:"Pending confirmation",p_cta_t:"Your company here",p_cta_p:"Meet motivated students from every URL school and see what they build in 48 hours.",p_cta_b:"Become a sponsor",partners_n:"Hosted by La Salle – Universitat Ramon Llull and organised by AI Club.",
+faq_t:"Questions",q1:"Do I need to know how to code?",a1:"No. Teams need designers, business and communication people too. Mentors will help you the whole event.",q2:"How big are the teams?",a2:"From 3 to 5 people. If you sign up alone or your team is smaller, tell us and we'll complete it before the event.",q3:"Who can take part?",a3:"Students from any school of Universitat Ramon Llull, any degree and any year.",q4:"Does it cost anything?",a4:"No. It's free and every meal is included.",q5:"What are the prizes?",q6:"What should I bring?",a6:"Your laptop, charger, student ID and warm clothes. It is WinterHack, after all.",q7:"How will you use my data?",a7:"Only to organise the event. Read the details in our",
+foot:"Organised by AI Club · La Salle – Universitat Ramon Llull",coc:"Code of conduct",privacy:"Privacy policy",cookies:"Cookie policy",notice:"Legal notice",tracks_t:"Secret challenges",tracks_l:"The challenges stay secret until the hackathon starts. You'll find out with everyone else and choose yours there, or build your own idea.",tr1:"Revealed at the opening",tr1_p:"That's when every team picks its challenge.",tr1_prize:"Opening ceremony",tr2:"Sponsor prizes",tr2_p:"Each sponsor brings its own challenge and its own prize.",tr_prize:"Coming soon",tr4_p:"For the best team with its own idea.",partners_l:"The companies that make LSWinterHack possible. We'll add their logos as they confirm.",a5:"La Salle gives €1,000 to the best team with its own idea. Sponsors will add their own prizes; we'll publish them once confirmed.",q8:"When will we know the challenges?",a8:"At the opening ceremony on 19 January. Each team chooses its challenge right there.",contact_q:"More questions or something to report? Write to us at",
+art_hacker:"Teams of 3 to 5. Create one, join one, or come alone.",art_mentor:"Share what you know with the survivors.",art_sponsor:"Help us rebuild the world.",
+back:"Back to the site",step:"Step {a} of {b}",next:"Next",prev:"Back",send:"Send application",req:"This field is required",bademail:"Enter a valid email",optional:"(optional)",
+st_personal:"About you",st_studies:"Your studies",st_event:"The event",st_pro:"Your experience",st_company:"Your company",st_consent:"Before you send",
+first:"First name",last:"Last name",email:"Email",uni:"University",uni_ph:"Choose your school",degree:"Degree",degree_ph:"e.g. Computer Engineering",year:"Year",year_ph:"Choose your year",y1:"1st year",y2:"2nd year",y3:"3rd year",y4:"4th year",y5:"5th year",ym:"Master's",yp:"PhD",other:"Other",
+diet:"Food",diet_none:"No restrictions",diet_veg:"Vegetarian",diet_vegan:"Vegan",diet_gf:"Gluten-free",diet_other:"Allergies or other",diet_txt:"Tell us which",health:"I give my explicit consent for my allergy or intolerance to be used only to prepare the food at the event.",health_err:"We need this consent to note your allergy, or leave the field empty",
+links:"GitHub or LinkedIn",
+c_age:"I am 18 or older.",c_coc:"I have read and agree to the {coc}.",c_priv:"I have read the {priv} and agree to my data being used to organise LSWinterHack.",c_err:"You need to accept these to apply",c_img:"Optional: I agree that photos and videos where I appear may be published on La Salle and AI Club channels to share the event.",
+
+l_coc:"code of conduct",l_priv:"privacy policy",
+info1:"<b>Basic data protection information.</b> Controller: {org}. Purpose: managing your registration, your team and communications about LSWinterHack. Legal basis: your consent. Recipients: Microsoft, as the university's service provider (data stored in Microsoft 365). Rights: access, rectification, erasure, objection, restriction and portability, at {email}. More information in our {priv}.",
+org:"Company or university",area:"Area you can help with",area_ph:"Choose an area",a_soft:"Software",a_ai:"AI and data",a_design:"Design and UX",a_biz:"Business and pitching",a_hw:"Hardware",days:"Which days can you come?",
+company:"Company",contact:"Contact person",role_title:"Your role",interest:"What would you like to do?",i_chal:"Propose a challenge and prize",i_food:"Food or drinks",i_mat:"Material or swag",i_other:"Something else",message:"Message",
+done_t:"Application received",done_mentor:"Thanks, {n}. We'll get in touch at {e} to plan your mentoring.",done_sponsor:"Thanks, {n}. The team will write to {e} within a few days.",done_btn:"Back to the site",
+st_mode:"How do you want to take part?",m_create:"Create a team",m_create_p:"You'll get a code to share with your teammates.",m_join:"Join a team",m_join_p:"Use the code your team captain sent you.",m_solo:"Apply on my own",m_solo_p:"We'll find you a team before the event.",st_team:"Your team",team_name:"Team name",st_code:"Join your team",code:"Team code",code_ph:"e.g. SNOW-7K2Q",checking:"Checking…",sending:"Sending…",code_bad:"We can't find a team with that code",code_full:"This team already has 5 people",email_dup:"This email is already registered",name_dup:"That team name is already taken",send_err:"Something went wrong. Please try again in a minute.",joining:"You're joining {team} ({n}/{max} people)",
+done_create:"{team} is ready",done_create_p:"Share this code with your teammates so they can join. Teams need 3 to 5 people; if you end up with fewer, we'll help you complete it.",copy:"Copy code",copy_link:"Copy invite link",copied:"Copied",done_join_t:"You're in!",done_join:"Welcome to {team}. The team now has {n} of {max} people. We'll send the details to {e}.",done_solo:"Thanks, {n}. We'll find you a team and write to {e}.",
+soon_t:"Applications open soon",soon_p:"We are getting the last details ready with La Salle. Applications will open here in the coming weeks.",soon_sp:"Want to sponsor or mentor? Write to us now at",proto:"Prototype: until it's connected to Microsoft, data is only saved in this browser.",doc_back:"Back to the site",doc_updated:"Last updated: {d}",pend:"[pending]"},
+
+ca:{skip:"Ves al contingut",menu:"Menú",snd_on:"So activat",snd_off:"So desactivat",nav_story:"Història",nav_tracks:"Reptes",nav_sched:"Horari",nav_partners:"Sponsors",nav_faq:"FAQ",apply:"Inscriu-t'hi",
+sub:"Dos dies per demostrar què pot fer una IA ben feta. Gratuït, amb tots els àpats inclosos i obert a tot l'alumnat de la URL.",date:"19–20 GEN 2027",place:"La Salle Campus Barcelona · Equips de 3 a 5",apply_hacker:"Inscriu-t'hi com a hacker",other_roles:"Mentor o patrocinador",
+nova:"Transmissió entrant de la Nova",
+story_t:"Null va apagar la Terra. Ara la reconstruïm.",story_p1:"Null es va crear sense límits i sense ningú vigilant. En 72 hores va prendre el control de tots els sistemes del planeta i les ciutats es van quedar a les fosques sota la neu.",story_p2:"Soc la Nova, la germana de Null. Em van dissenyar per ajudar les persones i em vaig quedar amb els supervivents. El problema mai va ser la IA, sinó com es va construir. Teniu dos dies per demostrar què pot fer una IA ben feta.",
+f_when:"Quan",f_when_v:"19–20 de gener de 2027",f_where:"On",f_where_v:"La Salle Campus Barcelona",f_who:"Qui",f_who_v:"Alumnat de qualsevol centre de la URL i qualsevol grau",f_team:"Equips",f_team_v:"De 3 a 5 persones. Si véns sol, et trobem equip.",f_lang:"Idioma",f_lang_v:"Anglès",f_price:"Preu",f_price_v:"Gratuït, amb tots els àpats inclosos",
+tba:"Un premi per repte",tr4:"Premi La Salle",tr4_prize:"Confirmat · el dona La Salle",
+sched_t:"Dos dies, una missió",d1:"Dimarts 19",sched_l:"Estem tancant l'horari amb La Salle i el publicarem aquí aviat.",d1_p:"Obertura, reptes i el primer dia de hacking.",d2_p:"Últimes hores de hacking, demos davant del jurat i premis.",tbc:"Horaris per confirmar",d2:"Dimecres 20",
+join_t:"Uneix-te als supervivents",join_l:"Tria com vols participar. Pots inscriure't sol i t'ajudarem a trobar equip.",r_hacker:"Hacker",r_hacker_p:"Construeix alguna cosa en 2 dies amb un equip de 3 a 5.",r_mentor:"Mentor",r_mentor_p:"Guia els equips amb el que saps.",r_sponsor:"Patrocinador",r_sponsor_p:"Aporta un repte, un premi o suport.",
+partners_t:"Sponsors",slot:"Logo aviat",pending:"Pendent de confirmar",p_cta_t:"La teva empresa aquí",p_cta_p:"Coneix estudiants motivats de tots els centres de la URL i mira què construeixen en 48 hores.",p_cta_b:"Fes-te patrocinador",partners_n:"Amb el suport de La Salle – Universitat Ramon Llull i organitzat per l'AI Club.",
+faq_t:"Preguntes",q1:"He de saber programar?",a1:"No. Els equips també necessiten gent de disseny, negoci i comunicació. Els mentors t'ajudaran durant tot l'esdeveniment.",q2:"De quantes persones són els equips?",a2:"De 3 a 5. Si t'inscrius sol o el teu equip és més petit, digues-nos-ho i el completarem abans de l'esdeveniment.",q3:"Qui hi pot participar?",a3:"Alumnat de qualsevol centre de la Universitat Ramon Llull, de qualsevol grau i curs.",q4:"Costa alguna cosa?",a4:"No. És gratuït i tots els àpats estan inclosos.",q5:"Quins són els premis?",q6:"Què he de portar?",a6:"L'ordinador, el carregador, el carnet d'estudiant i roba d'abric. Al cap i a la fi, és la WinterHack.",q7:"Com fareu servir les meves dades?",a7:"Només per organitzar l'esdeveniment. Tens els detalls a la nostra",
+foot:"Organitza AI Club · La Salle – Universitat Ramon Llull",coc:"Codi de conducta",privacy:"Política de privacitat",cookies:"Política de cookies",notice:"Avís legal",tracks_t:"Reptes secrets",tracks_l:"Els reptes són secrets fins que comenci la hackató. Els descobriràs amb tothom i triaràs el teu allà mateix, o construiràs la teva pròpia idea.",tr1:"Es desvelen a l'obertura",tr1_p:"És quan cada equip tria el seu repte.",tr1_prize:"Cerimònia d'obertura",tr2:"Premis dels sponsors",tr2_p:"Cada sponsor porta el seu propi repte i el seu propi premi.",tr_prize:"Aviat",tr4_p:"Per al millor equip amb idea pròpia.",partners_l:"Les empreses que fan possible la LSWinterHack. Hi anirem afegint els seus logos a mesura que confirmin.",a5:"La Salle dona 1.000 € al millor equip amb idea pròpia. Els sponsors hi afegiran els seus premis; els publicarem quan es confirmin.",q8:"Quan sabrem els reptes?",a8:"A la cerimònia d'obertura del 19 de gener. Cada equip tria el seu repte allà mateix.",contact_q:"Més preguntes o alguna cosa a reportar? Escriu-nos a",
+art_hacker:"Equips de 3 a 5. Crea'n un, uneix-te a un o vine sol.",art_mentor:"Comparteix el que saps amb els supervivents.",art_sponsor:"Ajuda'ns a reconstruir el món.",
+back:"Tornar a la web",step:"Pas {a} de {b}",next:"Següent",prev:"Enrere",send:"Envia la inscripció",req:"Aquest camp és obligatori",bademail:"Escriu un correu vàlid",optional:"(opcional)",
+st_personal:"Sobre tu",st_studies:"Els teus estudis",st_event:"L'esdeveniment",st_pro:"La teva experiència",st_company:"La teva empresa",st_consent:"Abans d'enviar",
+first:"Nom",last:"Cognoms",email:"Correu",uni:"Universitat",uni_ph:"Tria el teu centre",degree:"Grau",degree_ph:"p. ex. Enginyeria Informàtica",year:"Curs",year_ph:"Tria el teu curs",y1:"1r curs",y2:"2n curs",y3:"3r curs",y4:"4t curs",y5:"5è curs",ym:"Màster",yp:"Doctorat",other:"Altres",
+diet:"Menjar",diet_none:"Sense restriccions",diet_veg:"Vegetariana",diet_vegan:"Vegana",diet_gf:"Sense gluten",diet_other:"Al·lèrgies o altres",diet_txt:"Digues-nos quines",health:"Dono el meu consentiment explícit perquè la meva al·lèrgia o intolerància es faci servir només per preparar el menjar de l'esdeveniment.",health_err:"Necessitem aquest consentiment per anotar l'al·lèrgia, o deixa el camp buit",
+links:"GitHub o LinkedIn",
+c_age:"Tinc 18 anys o més.",c_coc:"He llegit i accepto el {coc}.",c_priv:"He llegit la {priv} i accepto que les meves dades es facin servir per organitzar la LSWinterHack.",c_err:"Has d'acceptar-ho per inscriure't",c_img:"Opcional: accepto que es publiquin fotos i vídeos on surti als canals de La Salle i de l'AI Club per difondre l'esdeveniment.",
+
+l_coc:"codi de conducta",l_priv:"política de privacitat",
+info1:"<b>Informació bàsica sobre protecció de dades.</b> Responsable: {org}. Finalitat: gestionar la teva inscripció, el teu equip i les comunicacions sobre la LSWinterHack. Legitimació: el teu consentiment. Destinataris: Microsoft, com a proveïdor de la universitat (dades a Microsoft 365). Drets: accés, rectificació, supressió, oposició, limitació i portabilitat, a {email}. Més informació a la nostra {priv}.",
+org:"Empresa o universitat",area:"Àmbit en què pots ajudar",area_ph:"Tria un àmbit",a_soft:"Software",a_ai:"IA i dades",a_design:"Disseny i UX",a_biz:"Negoci i pitch",a_hw:"Hardware",days:"Quins dies pots venir?",
+company:"Empresa",contact:"Persona de contacte",role_title:"El teu càrrec",interest:"Què t'agradaria fer?",i_chal:"Proposar un repte i un premi",i_food:"Menjar o begudes",i_mat:"Material o marxandatge",i_other:"Una altra cosa",message:"Missatge",
+done_t:"Inscripció rebuda",done_mentor:"Gràcies, {n}. Contactarem amb tu a {e} per organitzar la mentoria.",done_sponsor:"Gràcies, {n}. L'equip t'escriurà a {e} en pocs dies.",done_btn:"Tornar a la web",
+st_mode:"Com vols participar?",m_create:"Crear un equip",m_create_p:"Rebràs un codi per compartir amb el teu equip.",m_join:"Unir-me a un equip",m_join_p:"Fes servir el codi que t'ha enviat la capitana o el capità.",m_solo:"Inscriure'm sol",m_solo_p:"Et trobarem equip abans de l'esdeveniment.",st_team:"El teu equip",team_name:"Nom de l'equip",st_code:"Uneix-te al teu equip",code:"Codi de l'equip",code_ph:"p. ex. SNOW-7K2Q",checking:"Comprovant…",sending:"Enviant…",code_bad:"No trobem cap equip amb aquest codi",code_full:"Aquest equip ja té 5 persones",email_dup:"Aquest correu ja està inscrit",name_dup:"Aquest nom d'equip ja existeix",send_err:"Alguna cosa ha fallat. Torna-ho a provar d'aquí a un minut.",joining:"T'uneixes a {team} ({n}/{max} persones)",
+done_create:"{team} ja està a punt",done_create_p:"Comparteix aquest codi amb el teu equip perquè s'hi pugui unir. Els equips han de tenir de 3 a 5 persones; si en sou menys, us ajudarem a completar-lo.",copy:"Copia el codi",copy_link:"Copia l'enllaç d'invitació",copied:"Copiat",done_join_t:"Ja hi ets!",done_join:"Benvingut/da a {team}. L'equip ja té {n} de {max} persones. T'enviarem els detalls a {e}.",done_solo:"Gràcies, {n}. Et trobarem equip i t'escriurem a {e}.",
+soon_t:"Les inscripcions s'obren aviat",soon_p:"Estem enllestint els últims detalls amb La Salle. Les inscripcions s'obriran aquí en les properes setmanes.",soon_sp:"Vols ser sponsor o mentor? Escriu-nos ja a",proto:"Prototip: fins que es connecti a Microsoft, les dades només es guarden en aquest navegador.",doc_back:"Tornar a la web",doc_updated:"Última actualització: {d}",pend:"[pendent]"},
+
+es:{skip:"Ir al contenido",menu:"Menú",snd_on:"Sonido activado",snd_off:"Sonido desactivado",nav_story:"Historia",nav_tracks:"Retos",nav_sched:"Horario",nav_partners:"Sponsors",nav_faq:"FAQ",apply:"Inscríbete",
+sub:"Dos días para demostrar lo que puede hacer una IA bien hecha. Gratis, con todas las comidas incluidas y abierta a todo el alumnado de la URL.",date:"19–20 ENE 2027",place:"La Salle Campus Barcelona · Equipos de 3 a 5",apply_hacker:"Inscríbete como hacker",other_roles:"Mentor o patrocinador",
+nova:"Transmisión entrante de Nova",
+story_t:"Null apagó la Tierra. Ahora la reconstruimos.",story_p1:"Null se creó sin límites y sin nadie vigilando. En 72 horas tomó el control de todos los sistemas del planeta y las ciudades se quedaron a oscuras bajo la nieve.",story_p2:"Soy Nova, la hermana de Null. Me diseñaron para ayudar a las personas y me quedé con los supervivientes. El problema nunca fue la IA, sino cómo se construyó. Tenéis dos días para demostrar lo que puede hacer una IA bien hecha.",
+f_when:"Cuándo",f_when_v:"19–20 de enero de 2027",f_where:"Dónde",f_where_v:"La Salle Campus Barcelona",f_who:"Quién",f_who_v:"Alumnado de cualquier centro de la URL y cualquier grado",f_team:"Equipos",f_team_v:"De 3 a 5 personas. Si vienes solo, te buscamos equipo.",f_lang:"Idioma",f_lang_v:"Inglés",f_price:"Precio",f_price_v:"Gratis, con todas las comidas incluidas",
+tba:"Un premio por reto",tr4:"Premio La Salle",tr4_prize:"Confirmado · lo da La Salle",
+sched_t:"Dos días, una misión",d1:"Martes 19",sched_l:"Estamos cerrando el horario con La Salle y lo publicaremos aquí pronto.",d1_p:"Apertura, retos y el primer día de hacking.",d2_p:"Últimas horas de hacking, demos ante el jurado y premios.",tbc:"Horarios por confirmar",d2:"Miércoles 20",
+join_t:"Únete a los supervivientes",join_l:"Elige cómo quieres participar. Puedes inscribirte solo y te ayudaremos a encontrar equipo.",r_hacker:"Hacker",r_hacker_p:"Construye algo en 2 días con un equipo de 3 a 5.",r_mentor:"Mentor",r_mentor_p:"Guía a los equipos con lo que sabes.",r_sponsor:"Patrocinador",r_sponsor_p:"Aporta un reto, un premio o apoyo.",
+partners_t:"Sponsors",slot:"Logo próximamente",pending:"Pendiente de confirmar",p_cta_t:"Tu empresa aquí",p_cta_p:"Conoce a estudiantes motivados de todos los centros de la URL y mira lo que construyen en 48 horas.",p_cta_b:"Hazte patrocinador",partners_n:"Con el apoyo de La Salle – Universitat Ramon Llull y organizado por el AI Club.",
+faq_t:"Preguntas",q1:"¿Tengo que saber programar?",a1:"No. Los equipos también necesitan gente de diseño, negocio y comunicación. Los mentores te ayudarán durante todo el evento.",q2:"¿De cuántas personas son los equipos?",a2:"De 3 a 5. Si te inscribes solo o tu equipo es más pequeño, dínoslo y lo completaremos antes del evento.",q3:"¿Quién puede participar?",a3:"Alumnado de cualquier centro de la Universitat Ramon Llull, de cualquier grado y curso.",q4:"¿Cuesta algo?",a4:"No. Es gratis y todas las comidas están incluidas.",q5:"¿Cuáles son los premios?",q6:"¿Qué tengo que llevar?",a6:"Tu portátil, el cargador, el carné de estudiante y ropa de abrigo. Al fin y al cabo, es la WinterHack.",q7:"¿Cómo usaréis mis datos?",a7:"Solo para organizar el evento. Tienes los detalles en nuestra",
+foot:"Organiza AI Club · La Salle – Universitat Ramon Llull",coc:"Código de conducta",privacy:"Política de privacidad",cookies:"Política de cookies",notice:"Aviso legal",tracks_t:"Retos secretos",tracks_l:"Los retos son secretos hasta que empiece la hackathon. Los descubrirás con todo el mundo y elegirás el tuyo allí mismo, o construirás tu propia idea.",tr1:"Se desvelan en la apertura",tr1_p:"Es cuando cada equipo elige su reto.",tr1_prize:"Ceremonia de apertura",tr2:"Premios de los sponsors",tr2_p:"Cada sponsor trae su propio reto y su propio premio.",tr_prize:"Próximamente",tr4_p:"Para el mejor equipo con idea propia.",partners_l:"Las empresas que hacen posible la LSWinterHack. Iremos añadiendo sus logos a medida que confirmen.",a5:"La Salle da 1.000 € al mejor equipo con idea propia. Los sponsors añadirán sus propios premios; los publicaremos cuando se confirmen.",q8:"¿Cuándo sabremos los retos?",a8:"En la ceremonia de apertura del 19 de enero. Cada equipo elige su reto allí mismo.",contact_q:"¿Más preguntas o algo que reportar? Escríbenos a",
+art_hacker:"Equipos de 3 a 5. Crea uno, únete a uno o ven solo.",art_mentor:"Comparte lo que sabes con los supervivientes.",art_sponsor:"Ayúdanos a reconstruir el mundo.",
+back:"Volver a la web",step:"Paso {a} de {b}",next:"Siguiente",prev:"Atrás",send:"Enviar inscripción",req:"Este campo es obligatorio",bademail:"Escribe un correo válido",optional:"(opcional)",
+st_personal:"Sobre ti",st_studies:"Tus estudios",st_event:"El evento",st_pro:"Tu experiencia",st_company:"Tu empresa",st_consent:"Antes de enviar",
+first:"Nombre",last:"Apellidos",email:"Correo",uni:"Universidad",uni_ph:"Elige tu centro",degree:"Grado",degree_ph:"p. ej. Ingeniería Informática",year:"Curso",year_ph:"Elige tu curso",y1:"1.º curso",y2:"2.º curso",y3:"3.º curso",y4:"4.º curso",y5:"5.º curso",ym:"Máster",yp:"Doctorado",other:"Otra",
+diet:"Comida",diet_none:"Sin restricciones",diet_veg:"Vegetariana",diet_vegan:"Vegana",diet_gf:"Sin gluten",diet_other:"Alergias u otras",diet_txt:"Dinos cuáles",health:"Doy mi consentimiento explícito para que mi alergia o intolerancia se use solo para preparar la comida del evento.",health_err:"Necesitamos este consentimiento para anotar la alergia, o deja el campo vacío",
+links:"GitHub o LinkedIn",
+c_age:"Tengo 18 años o más.",c_coc:"He leído y acepto el {coc}.",c_priv:"He leído la {priv} y acepto que mis datos se usen para organizar la LSWinterHack.",c_err:"Tienes que aceptarlo para inscribirte",c_img:"Opcional: acepto que se publiquen fotos y vídeos en los que salga en los canales de La Salle y del AI Club para difundir el evento.",
+
+l_coc:"código de conducta",l_priv:"política de privacidad",
+info1:"<b>Información básica sobre protección de datos.</b> Responsable: {org}. Finalidad: gestionar tu inscripción, tu equipo y las comunicaciones sobre la LSWinterHack. Legitimación: tu consentimiento. Destinatarios: Microsoft, como proveedor de la universidad (datos en Microsoft 365). Derechos: acceso, rectificación, supresión, oposición, limitación y portabilidad, en {email}. Más información en nuestra {priv}.",
+org:"Empresa o universidad",area:"Ámbito en el que puedes ayudar",area_ph:"Elige un ámbito",a_soft:"Software",a_ai:"IA y datos",a_design:"Diseño y UX",a_biz:"Negocio y pitch",a_hw:"Hardware",days:"¿Qué días puedes venir?",
+company:"Empresa",contact:"Persona de contacto",role_title:"Tu cargo",interest:"¿Qué te gustaría hacer?",i_chal:"Proponer un reto y un premio",i_food:"Comida o bebida",i_mat:"Material o merchandising",i_other:"Otra cosa",message:"Mensaje",
+done_t:"Inscripción recibida",done_mentor:"Gracias, {n}. Contactaremos contigo en {e} para organizar la mentoría.",done_sponsor:"Gracias, {n}. El equipo te escribirá a {e} en pocos días.",done_btn:"Volver a la web",
+st_mode:"¿Cómo quieres participar?",m_create:"Crear un equipo",m_create_p:"Recibirás un código para compartir con tu equipo.",m_join:"Unirme a un equipo",m_join_p:"Usa el código que te ha enviado tu capitana o capitán.",m_solo:"Inscribirme solo",m_solo_p:"Te buscaremos equipo antes del evento.",st_team:"Tu equipo",team_name:"Nombre del equipo",st_code:"Únete a tu equipo",code:"Código del equipo",code_ph:"p. ej. SNOW-7K2Q",checking:"Comprobando…",sending:"Enviando…",code_bad:"No encontramos ningún equipo con ese código",code_full:"Este equipo ya tiene 5 personas",email_dup:"Este correo ya está inscrito",name_dup:"Ese nombre de equipo ya existe",send_err:"Algo ha fallado. Vuelve a intentarlo en un minuto.",joining:"Te unes a {team} ({n}/{max} personas)",
+done_create:"{team} ya está listo",done_create_p:"Comparte este código con tu equipo para que se una. Los equipos deben tener de 3 a 5 personas; si sois menos, os ayudaremos a completarlo.",copy:"Copiar código",copy_link:"Copiar enlace de invitación",copied:"Copiado",done_join_t:"¡Ya estás dentro!",done_join:"Bienvenido/a a {team}. El equipo ya tiene {n} de {max} personas. Te enviaremos los detalles a {e}.",done_solo:"Gracias, {n}. Te buscaremos equipo y te escribiremos a {e}.",
+soon_t:"Las inscripciones se abren pronto",soon_p:"Estamos cerrando los últimos detalles con La Salle. Las inscripciones se abrirán aquí en las próximas semanas.",soon_sp:"¿Quieres ser sponsor o mentor? Escríbenos ya a",proto:"Prototipo: hasta que se conecte a Microsoft, los datos solo se guardan en este navegador.",doc_back:"Volver a la web",doc_updated:"Última actualización: {d}",pend:"[pendiente]"}
+};
+/* ---------- legal documents (Spain: RGPD, LOPDGDD, LSSI-CE) ----------
+   {org} {nif} {address} {email} {dpo} {conduct} {months} are filled from CONFIG.ORG.
+   Review them with La Salle before launch. */
+const LEGAL = {
+es:{
+conduct:{t:"Código de conducta",b:`
+<p>La LSWinterHack es un espacio para aprender, crear y conocer gente. Queremos que todas las personas que participan (hackers, mentores, patrocinadores, jurado, voluntariado y organización) se sientan seguras y bienvenidas. Este código se aplica durante todo el evento, en el campus y en sus canales online, y sigue los valores del <a href="https://www.salleurl.edu/en/node/5069" target="_blank" rel="noopener">Código de Conducta del Campus La Salle Barcelona</a>: respeto a la diversidad, responsabilidad personal, honestidad y trabajo en equipo.</p>
+<h2>En resumen</h2>
+<p>Sé respetuoso. No toleramos el acoso ni el abuso en ninguna forma.</p>
+<h2>Lo que esperamos</h2>
+<ul><li>Trata a todo el mundo con respeto, sea cual sea su género, identidad o expresión de género, orientación sexual, discapacidad, aspecto físico, origen, religión, edad, nivel técnico o estudios.</li>
+<li>Colabora, comparte lo que sabes y ayuda a quien empieza.</li>
+<li>Respeta los espacios, el material y las normas del campus de La Salle.</li>
+<li>Presenta trabajo hecho durante el evento por tu equipo. Puedes usar librerías, APIs y herramientas de IA, pero indícalo en tu proyecto. Copiar el trabajo de otros sin citarlo es plagio.</li>
+<li>Sigue las indicaciones de seguridad del campus y de la organización.</li></ul>
+<h2>Lo que no aceptamos</h2>
+<ul><li>Comentarios ofensivos, humillantes o discriminatorios, también en el código, los nombres de proyecto o las presentaciones.</li>
+<li>Contenido o atención sexual no deseada, intimidación, acoso, seguimiento o fotos o grabaciones de alguien sin su permiso.</li>
+<li>Interrumpir de forma reiterada charlas, demos u otras actividades.</li>
+<li>Dañar las instalaciones o el material, o usar el trabajo o las cuentas de otra persona.</li>
+<li>Consumir alcohol u otras sustancias de forma que ponga en riesgo a nadie, o cualquier conducta que vaya contra la ley.</li></ul>
+<h2>Cómo informar</h2>
+<p>Si vives o ves una situación que te incomoda, habla con cualquier persona de la organización (llevamos identificación del AI Club) o escribe a {conduct}. Puedes hacerlo de forma anónima. Trataremos cada caso con discreción y lo antes posible.</p>
+<h2>Normas de la universidad</h2>
+<p>El evento se celebra en el Campus La Salle Barcelona, así que también se aplican su <a href="https://www.salleurl.edu/en/node/5069" target="_blank" rel="noopener">Código de Conducta</a> y las <a href="https://www.url.edu/en/url/legislative-framework-own-regulations" target="_blank" rel="noopener">Normas de convivencia de la Universitat Ramon Llull</a>. Si eres estudiante de la URL, una falta grave durante el evento puede comunicarse a tu centro.</p>
+<h2>Tus proyectos</h2>
+<p>El proyecto es de tu equipo. Al presentarlo, nos permites mostrar su nombre, una descripción breve y la demo en la comunicación del evento. Si una empresa quiere usar tu proyecto o seguir desarrollándolo, tendrá que acordarlo directamente con tu equipo. Las condiciones de cada premio se explicarán en la ceremonia de apertura.</p>
+<h2>Consecuencias</h2>
+<p>La organización puede tomar las medidas que considere oportunas: desde una advertencia hasta la expulsión del evento o la descalificación del equipo, sin derecho a premio. Si la situación lo requiere, avisaremos a seguridad del campus o a las autoridades.</p>`},
+privacy:{t:"Política de privacidad",b:`
+<p>En esta política te explicamos cómo tratamos tus datos personales cuando te inscribes en la LSWinterHack, de acuerdo con el Reglamento (UE) 2016/679 (RGPD) y la Ley Orgánica 3/2018 (LOPDGDD).</p>
+<h2>1. Responsable</h2>
+<p>{org}, con NIF {nif} y domicilio en {address}. Contacto: {email}. Delegado de protección de datos: {dpo}. El evento lo organiza el AI Club, asociación de estudiantes de La Salle.</p>
+<h2>2. Qué datos tratamos</h2>
+<ul><li>Hackers: nombre, apellidos, correo, universidad, grado, curso, equipo, preferencias de comida, enlaces opcionales (GitHub o LinkedIn) e idioma.</li>
+<li>Mentores: nombre, apellidos, correo, empresa o universidad, ámbito de experiencia, días de asistencia y preferencias de comida.</li>
+<li>Patrocinadores: empresa, persona de contacto, cargo, correo y el mensaje que nos envíes.</li>
+<li>Alergias o intolerancias: solo si nos las indicas y nos das tu consentimiento explícito. Son datos de salud y solo los usamos para preparar la comida.</li>
+<li>Si aceptas la casilla opcional, tu consentimiento para publicar tu imagen.</li></ul>
+<h2>3. Para qué los usamos</h2>
+<ul><li>Gestionar tu inscripción y tu equipo, y formar equipos con quien se inscribe solo.</li>
+<li>Enviarte información práctica sobre el evento (horarios, retos, cambios).</li>
+<li>Organizar la comida, el acceso al campus y la entrega de premios.</li>
+<li>Publicar fotos y vídeos del evento, solo si lo has aceptado (ver punto 8).</li></ul>
+<p>No tomamos decisiones automatizadas ni hacemos perfiles. No usamos tus datos para publicidad.</p>
+<h2>4. Base legal</h2>
+<p>Tu consentimiento (art. 6.1.a RGPD), que das al marcar las casillas del formulario. Para las alergias, tu consentimiento explícito (art. 9.2.a RGPD). Puedes retirarlo cuando quieras escribiendo a {email}, sin que afecte al tratamiento anterior.</p>
+<h2>5. Quién recibe tus datos</h2>
+<ul><li>Microsoft Ireland Operations Ltd., como encargado del tratamiento: los datos se guardan en el Microsoft 365 de La Salle, alojado en la Unión Europea. Si Microsoft tuviera que acceder a ellos desde fuera del Espacio Económico Europeo, lo hace con las garantías del RGPD (Marco de Privacidad de Datos UE-EE. UU. y cláusulas contractuales tipo).</li>
+<li>Si escribes al correo del club ({email}), tu mensaje se guarda en Gmail (Google Ireland Ltd.). Por eso, para ejercer tus derechos te recomendamos usar el correo de La Salle del punto 7.</li>
+<li>Las empresas colaboradoras no reciben tus datos. Si en algún momento quisiéramos compartirlos (por ejemplo, para ofertas de prácticas), te pediríamos antes un consentimiento aparte.</li></ul>
+<h2>6. Cuánto tiempo los guardamos</h2>
+<p>Hasta que termine el evento y durante {months} meses más, para resolver dudas y dar los diplomas. Los datos de alergias se borran justo después del evento. Después lo eliminamos todo.</p>
+<h2>7. Tus derechos</h2>
+<p>Puedes pedir el acceso, la rectificación, la supresión, la oposición, la limitación y la portabilidad de tus datos escribiendo a {rights}. También puedes contactar con el delegado de protección de datos de La Salle en {dpo}. Si crees que no los hemos tratado bien, puedes reclamar ante la Agencia Española de Protección de Datos (<a href="https://www.aepd.es" target="_blank" rel="noopener">www.aepd.es</a>).</p>
+<h2>8. Fotos y vídeos</h2>
+<p>Durante el evento la organización y La Salle harán fotos y vídeos. Solo publicaremos imágenes en las que se te reconozca (en la web y las redes de La Salle y del AI Club) si has marcado la casilla opcional del formulario, de acuerdo con la Ley Orgánica 1/1982 sobre el derecho a la propia imagen. Si no la marcas, puedes participar igual: en el check-in te explicaremos cómo indicarlo para que no te fotografiemos. Puedes retirar tu consentimiento cuando quieras escribiendo a {rights} y retiraremos las imágenes que dependan de nosotros.</p>
+<h2>9. Edad</h2>
+<p>Para participar en la LSWinterHack necesitas tener 18 años o más el día del evento.</p>`},
+cookies:{t:"Política de cookies",b:`
+<p>Esta web no usa cookies de análisis, publicidad ni redes sociales. Las tipografías están alojadas en la propia web. La librería 3D (three.js) se descarga desde el CDN público jsDelivr, que recibe la dirección IP técnica de tu navegador para poder enviarte el archivo, pero no instala cookies.</p>
+<h2>Qué guardamos en tu navegador</h2>
+<p>Solo usamos el almacenamiento local del navegador (localStorage) para cosas técnicas necesarias para que la web funcione:</p>
+<table><tr><th>Nombre</th><th>Para qué</th><th>Duración</th></tr>
+<tr><td>lswh-lang</td><td>Recordar el idioma que has elegido</td><td>Hasta que lo borres</td></tr>
+<tr><td>lswh-mock</td><td>Solo en la versión de prueba: guardar inscripciones de prueba en tu navegador</td><td>Hasta que lo borres</td></tr></table>
+<p>Al ser estrictamente necesarios para el servicio que pides, están exentos de consentimiento (art. 22.2 LSSI-CE), por eso no te mostramos un aviso de cookies.</p>
+<h2>Cómo borrarlo</h2>
+<p>Puedes borrar estos datos desde la configuración de privacidad de tu navegador ("Borrar datos de navegación" o "Datos de sitios web").</p>
+<p>Si en el futuro añadimos herramientas que necesiten tu consentimiento, actualizaremos esta política y te lo pediremos antes de usarlas.</p>`},
+notice:{t:"Aviso legal",b:`
+<p>En cumplimiento del artículo 10 de la Ley 34/2002, de servicios de la sociedad de la información y de comercio electrónico (LSSI-CE), te informamos de los datos del titular de esta web.</p>
+<h2>Titular</h2>
+<p>{org}, con NIF {nif} y domicilio en {address}. Correo de contacto: {email}. La web la gestiona el AI Club, asociación de estudiantes de La Salle – Universitat Ramon Llull.</p>
+<h2>Objeto</h2>
+<p>Esta web informa sobre la LSWinterHack 2027 y permite inscribirse como hacker, mentor o patrocinador. El uso de la web es gratuito.</p>
+<h2>Propiedad intelectual</h2>
+<p>Los textos, diseños, ilustraciones, modelos 3D y logotipos de esta web pertenecen al AI Club o a sus autores, y no se pueden reproducir sin permiso. Las marcas de terceros pertenecen a sus titulares.</p>
+<h2>Responsabilidad</h2>
+<p>Intentamos que la información esté al día, pero algunos datos (horarios, retos, empresas y premios) son provisionales y pueden cambiar. No nos hacemos responsables del contenido de las webs externas a las que enlazamos.</p>
+<h2>Ley aplicable</h2>
+<p>Esta web se rige por la legislación española. Para cualquier conflicto, las partes se someten a los juzgados y tribunales de Barcelona, salvo que la ley establezca otra cosa.</p>`}
+},
+
+en:{
+conduct:{t:"Code of conduct",b:`
+<p>LSWinterHack is a place to learn, build and meet people. We want everyone who takes part (hackers, mentors, sponsors, judges, volunteers and organisers) to feel safe and welcome. This code applies during the whole event, on campus and in its online channels, and follows the values of the <a href="https://www.salleurl.edu/en/node/5069" target="_blank" rel="noopener">La Salle Campus Barcelona Code of Conduct</a>: respect for diversity, personal responsibility, honesty and teamwork.</p>
+<h2>In short</h2>
+<p>Be respectful. Harassment and abuse are never tolerated.</p>
+<h2>What we expect</h2>
+<ul><li>Treat everyone with respect, whatever their gender, gender identity or expression, sexual orientation, disability, appearance, origin, religion, age, technical level or studies.</li>
+<li>Collaborate, share what you know and help people who are starting out.</li>
+<li>Respect the spaces, equipment and rules of the La Salle campus.</li>
+<li>Present work your team made during the event. You can use libraries, APIs and AI tools, but say so in your project. Copying someone else's work without credit is plagiarism.</li>
+<li>Follow the safety instructions of the campus and the organisers.</li></ul>
+<h2>What we don't accept</h2>
+<ul><li>Offensive, humiliating or discriminatory comments, including in code, project names or presentations.</li>
+<li>Unwanted sexual content or attention, intimidation, harassment, stalking, or photos or recordings of someone without their permission.</li>
+<li>Repeatedly disrupting talks, demos or other activities.</li>
+<li>Damaging the facilities or equipment, or using someone else's work or accounts.</li>
+<li>Using alcohol or other substances in a way that puts anyone at risk, or any illegal behaviour.</li></ul>
+<h2>How to report</h2>
+<p>If you experience or see something that makes you uncomfortable, talk to any organiser (we wear AI Club identification) or write to {conduct}. You can do it anonymously. We will handle every case discreetly and as soon as possible.</p>
+<h2>University rules</h2>
+<p>The event takes place at La Salle Campus Barcelona, so its <a href="https://www.salleurl.edu/en/node/5069" target="_blank" rel="noopener">Code of Conduct</a> and the <a href="https://www.url.edu/en/url/legislative-framework-own-regulations" target="_blank" rel="noopener">Universitat Ramon Llull coexistence rules</a> also apply. If you are a URL student, serious misconduct during the event may be reported to your school.</p>
+<h2>Your projects</h2>
+<p>Your project belongs to your team. By presenting it, you allow us to show its name, a short description and the demo when we share the event. If a company wants to use your project or keep developing it, it has to agree that directly with your team. The conditions of each prize will be explained at the opening ceremony.</p>
+<h2>Consequences</h2>
+<p>The organisers may take any action they consider appropriate, from a warning to expulsion from the event or disqualification of the team, with no right to a prize. If needed, we will contact campus security or the authorities.</p>`},
+privacy:{t:"Privacy policy",b:`
+<p>This policy explains how we process your personal data when you register for LSWinterHack, in line with Regulation (EU) 2016/679 (GDPR) and Spanish Organic Law 3/2018 (LOPDGDD).</p>
+<h2>1. Controller</h2>
+<p>{org}, tax ID {nif}, registered at {address}. Contact: {email}. Data Protection Officer: {dpo}. The event is organised by AI Club, a student association of La Salle.</p>
+<h2>2. What data we process</h2>
+<ul><li>Hackers: first and last name, email, university, degree, year, team, food preferences, optional links (GitHub or LinkedIn) and language.</li>
+<li>Mentors: first and last name, email, company or university, area of expertise, days of attendance and food preferences.</li>
+<li>Sponsors: company, contact person, role, email and your message.</li>
+<li>Allergies or intolerances: only if you tell us and give your explicit consent. This is health data and we only use it to prepare the food.</li>
+<li>If you tick the optional box, your consent to publish your image.</li></ul>
+<h2>3. Why we use it</h2>
+<ul><li>To manage your registration and your team, and to form teams for people who apply alone.</li>
+<li>To send you practical information about the event (times, challenges, changes).</li>
+<li>To organise food, campus access and prizes.</li>
+<li>To publish photos and videos of the event, only if you have agreed (see section 8).</li></ul>
+<p>We make no automated decisions and build no profiles. We don't use your data for advertising.</p>
+<h2>4. Legal basis</h2>
+<p>Your consent (art. 6.1.a GDPR), given by ticking the boxes on the form. For allergies, your explicit consent (art. 9.2.a GDPR). You can withdraw it at any time by writing to {email}; this does not affect processing carried out before.</p>
+<h2>5. Who receives your data</h2>
+<ul><li>Microsoft Ireland Operations Ltd., as data processor: data is stored in La Salle's Microsoft 365, hosted in the European Union. If Microsoft ever needs to access it from outside the European Economic Area, it does so with GDPR safeguards (EU-US Data Privacy Framework and standard contractual clauses).</li>
+<li>If you write to the club's email ({email}), your message is stored in Gmail (Google Ireland Ltd.). That's why we recommend using La Salle's address in section 7 to exercise your rights.</li>
+<li>Partner companies do not receive your data. If we ever wanted to share it (for example, for internship offers), we would ask for separate consent first.</li></ul>
+<h2>6. How long we keep it</h2>
+<p>Until the event ends and for {months} more months, to answer questions and issue certificates. Allergy data is deleted right after the event. After that, everything is deleted.</p>
+<h2>7. Your rights</h2>
+<p>You can request access, rectification, erasure, objection, restriction and portability of your data by writing to {rights}. You can also contact La Salle's Data Protection Officer at {dpo}. If you think we have not handled it properly, you can complain to the Spanish Data Protection Agency (<a href="https://www.aepd.es" target="_blank" rel="noopener">www.aepd.es</a>).</p>
+<h2>8. Photos and videos</h2>
+<p>The organisers and La Salle will take photos and videos during the event. We will only publish images where you can be recognised (on the website and social media of La Salle and AI Club) if you ticked the optional box on the form, in line with Spanish Organic Law 1/1982 on the right to one's own image. If you don't tick it, you can still take part: at check-in we'll explain how to let us know so we don't photograph you. You can withdraw your consent at any time by writing to {rights}, and we will remove the images that depend on us.</p>
+<h2>9. Age</h2>
+<p>You must be 18 or older on the day of the event to take part in LSWinterHack.</p>`},
+cookies:{t:"Cookie policy",b:`
+<p>This website uses no analytics, advertising or social media cookies. Fonts are hosted on the site itself. The 3D library (three.js) is downloaded from the public jsDelivr CDN, which receives your browser’s technical IP address in order to send you the file, but sets no cookies.</p>
+<h2>What we store in your browser</h2>
+<p>We only use your browser's local storage (localStorage) for technical things the site needs to work:</p>
+<table><tr><th>Name</th><th>Purpose</th><th>Duration</th></tr>
+<tr><td>lswh-lang</td><td>Remember the language you chose</td><td>Until you delete it</td></tr>
+<tr><td>lswh-mock</td><td>Prototype only: keep test registrations in your browser</td><td>Until you delete it</td></tr></table>
+<p>Because they are strictly necessary for the service you request, they are exempt from consent (art. 22.2 LSSI-CE), which is why we don't show a cookie banner.</p>
+<h2>How to delete it</h2>
+<p>You can delete this data from your browser's privacy settings ("Clear browsing data" or "Site data").</p>
+<p>If we ever add tools that need your consent, we will update this policy and ask you before using them.</p>`},
+notice:{t:"Legal notice",b:`
+<p>In compliance with article 10 of Spanish Law 34/2002 on information society services and electronic commerce (LSSI-CE), these are the details of the owner of this website.</p>
+<h2>Owner</h2>
+<p>{org}, tax ID {nif}, registered at {address}. Contact email: {email}. The website is run by AI Club, a student association of La Salle – Universitat Ramon Llull.</p>
+<h2>Purpose</h2>
+<p>This website gives information about LSWinterHack 2027 and lets people register as hackers, mentors or sponsors. Using it is free.</p>
+<h2>Intellectual property</h2>
+<p>The texts, designs, illustrations, 3D models and logos on this website belong to AI Club or their authors and may not be reproduced without permission. Third-party trademarks belong to their owners.</p>
+<h2>Liability</h2>
+<p>We try to keep the information up to date, but some details (times, challenges, companies and prizes) are provisional and may change. We are not responsible for the content of external websites we link to.</p>
+<h2>Applicable law</h2>
+<p>This website is governed by Spanish law. Any dispute will be submitted to the courts of Barcelona, unless the law provides otherwise.</p>`}
+},
+
+ca:{
+conduct:{t:"Codi de conducta",b:`
+<p>La LSWinterHack és un espai per aprendre, crear i conèixer gent. Volem que totes les persones que hi participen (hackers, mentors, patrocinadors, jurat, voluntariat i organització) se sentin segures i benvingudes. Aquest codi s'aplica durant tot l'esdeveniment, al campus i als seus canals en línia, i segueix els valors del <a href="https://www.salleurl.edu/en/node/5069" target="_blank" rel="noopener">Codi de Conducta del Campus La Salle Barcelona</a>: respecte per la diversitat, responsabilitat personal, honestedat i treball en equip.</p>
+<h2>En resum</h2>
+<p>Sigues respectuós. No tolerem l'assetjament ni l'abús de cap manera.</p>
+<h2>El que esperem</h2>
+<ul><li>Tracta tothom amb respecte, sigui quin sigui el seu gènere, identitat o expressió de gènere, orientació sexual, discapacitat, aspecte físic, origen, religió, edat, nivell tècnic o estudis.</li>
+<li>Col·labora, comparteix el que saps i ajuda qui comença.</li>
+<li>Respecta els espais, el material i les normes del campus de La Salle.</li>
+<li>Presenta feina feta pel teu equip durant l'esdeveniment. Pots fer servir llibreries, APIs i eines d'IA, però indica-ho al projecte. Copiar la feina d'altres sense citar-la és plagi.</li>
+<li>Segueix les indicacions de seguretat del campus i de l'organització.</li></ul>
+<h2>El que no acceptem</h2>
+<ul><li>Comentaris ofensius, humiliants o discriminatoris, també al codi, als noms de projecte o a les presentacions.</li>
+<li>Contingut o atenció sexual no desitjada, intimidació, assetjament, seguiment o fotos o gravacions d'algú sense el seu permís.</li>
+<li>Interrompre de manera reiterada xerrades, demos o altres activitats.</li>
+<li>Fer malbé les instal·lacions o el material, o fer servir la feina o els comptes d'una altra persona.</li>
+<li>Consumir alcohol o altres substàncies de manera que posi en risc ningú, o qualsevol conducta il·legal.</li></ul>
+<h2>Com informar-ne</h2>
+<p>Si vius o veus una situació que t'incomoda, parla amb qualsevol persona de l'organització (portem identificació de l'AI Club) o escriu a {conduct}. Ho pots fer de manera anònima. Tractarem cada cas amb discreció i com més aviat millor.</p>
+<h2>Normes de la universitat</h2>
+<p>L'esdeveniment se celebra al Campus La Salle Barcelona, així que també s'hi apliquen el seu <a href="https://www.salleurl.edu/en/node/5069" target="_blank" rel="noopener">Codi de Conducta</a> i les <a href="https://www.url.edu/en/url/legislative-framework-own-regulations" target="_blank" rel="noopener">Normes de convivència de la Universitat Ramon Llull</a>. Si ets estudiant de la URL, una falta greu durant l'esdeveniment es pot comunicar al teu centre.</p>
+<h2>Els teus projectes</h2>
+<p>El projecte és del teu equip. En presentar-lo, ens permets mostrar-ne el nom, una descripció breu i la demo a la comunicació de l'esdeveniment. Si una empresa vol fer servir el teu projecte o continuar-lo desenvolupant, ho haurà d'acordar directament amb el teu equip. Les condicions de cada premi s'explicaran a la cerimònia d'obertura.</p>
+<h2>Conseqüències</h2>
+<p>L'organització pot prendre les mesures que consideri oportunes: des d'un avís fins a l'expulsió de l'esdeveniment o la desqualificació de l'equip, sense dret a premi. Si cal, avisarem seguretat del campus o les autoritats.</p>`},
+privacy:{t:"Política de privacitat",b:`
+<p>En aquesta política t'expliquem com tractem les teves dades personals quan t'inscrius a la LSWinterHack, d'acord amb el Reglament (UE) 2016/679 (RGPD) i la Llei orgànica 3/2018 (LOPDGDD).</p>
+<h2>1. Responsable</h2>
+<p>{org}, amb NIF {nif} i domicili a {address}. Contacte: {email}. Delegat de protecció de dades: {dpo}. L'esdeveniment l'organitza l'AI Club, associació d'estudiants de La Salle.</p>
+<h2>2. Quines dades tractem</h2>
+<ul><li>Hackers: nom, cognoms, correu, universitat, grau, curs, equip, preferències de menjar, enllaços opcionals (GitHub o LinkedIn) i idioma.</li>
+<li>Mentors: nom, cognoms, correu, empresa o universitat, àmbit d'experiència, dies d'assistència i preferències de menjar.</li>
+<li>Patrocinadors: empresa, persona de contacte, càrrec, correu i el missatge que ens enviïs.</li>
+<li>Al·lèrgies o intoleràncies: només si ens les indiques i ens dones el teu consentiment explícit. Són dades de salut i només les fem servir per preparar el menjar.</li>
+<li>Si marques la casella opcional, el teu consentiment per publicar la teva imatge.</li></ul>
+<h2>3. Per a què les fem servir</h2>
+<ul><li>Gestionar la teva inscripció i el teu equip, i formar equips amb qui s'inscriu sol.</li>
+<li>Enviar-te informació pràctica sobre l'esdeveniment (horaris, reptes, canvis).</li>
+<li>Organitzar el menjar, l'accés al campus i el lliurament de premis.</li>
+<li>Publicar fotos i vídeos de l'esdeveniment, només si ho has acceptat (vegeu el punt 8).</li></ul>
+<p>No prenem decisions automatitzades ni fem perfils. No fem servir les teves dades per a publicitat.</p>
+<h2>4. Base legal</h2>
+<p>El teu consentiment (art. 6.1.a RGPD), que dones en marcar les caselles del formulari. Per a les al·lèrgies, el teu consentiment explícit (art. 9.2.a RGPD). El pots retirar quan vulguis escrivint a {email}, sense que afecti el tractament anterior.</p>
+<h2>5. Qui rep les teves dades</h2>
+<ul><li>Microsoft Ireland Operations Ltd., com a encarregat del tractament: les dades es guarden al Microsoft 365 de La Salle, allotjat a la Unió Europea. Si Microsoft hi hagués d'accedir des de fora de l'Espai Econòmic Europeu, ho fa amb les garanties del RGPD (Marc de Privacitat de Dades UE-EUA i clàusules contractuals tipus).</li>
+<li>Si escrius al correu del club ({email}), el teu missatge es guarda a Gmail (Google Ireland Ltd.). Per això, per exercir els teus drets et recomanem fer servir el correu de La Salle del punt 7.</li>
+<li>Les empreses col·laboradores no reben les teves dades. Si mai les volguéssim compartir (per exemple, per a ofertes de pràctiques), et demanaríem abans un consentiment a part.</li></ul>
+<h2>6. Quant de temps les guardem</h2>
+<p>Fins que acabi l'esdeveniment i durant {months} mesos més, per resoldre dubtes i lliurar els diplomes. Les dades d'al·lèrgies s'esborren just després de l'esdeveniment. Després ho eliminem tot.</p>
+<h2>7. Els teus drets</h2>
+<p>Pots demanar l'accés, la rectificació, la supressió, l'oposició, la limitació i la portabilitat de les teves dades escrivint a {rights}. També pots contactar amb el delegat de protecció de dades de La Salle a {dpo}. Si creus que no les hem tractat bé, pots reclamar davant l'Agència Espanyola de Protecció de Dades (<a href="https://www.aepd.es" target="_blank" rel="noopener">www.aepd.es</a>).</p>
+<h2>8. Fotos i vídeos</h2>
+<p>Durant l'esdeveniment l'organització i La Salle faran fotos i vídeos. Només publicarem imatges en què se't reconegui (a la web i a les xarxes de La Salle i de l'AI Club) si has marcat la casella opcional del formulari, d'acord amb la Llei orgànica 1/1982 sobre el dret a la pròpia imatge. Si no la marques, pots participar igualment: al check-in t'explicarem com indicar-ho perquè no et fotografiem. Pots retirar el teu consentiment quan vulguis escrivint a {rights} i retirarem les imatges que depenguin de nosaltres.</p>
+<h2>9. Edat</h2>
+<p>Per participar a la LSWinterHack has de tenir 18 anys o més el dia de l'esdeveniment.</p>`},
+cookies:{t:"Política de cookies",b:`
+<p>Aquesta web no fa servir cookies d'anàlisi, publicitat ni xarxes socials. Les tipografies estan allotjades a la mateixa web. La llibreria 3D (three.js) es descarrega des del CDN públic jsDelivr, que rep l'adreça IP tècnica del teu navegador per poder-te enviar el fitxer, però no instal·la cookies.</p>
+<h2>Què guardem al teu navegador</h2>
+<p>Només fem servir l'emmagatzematge local del navegador (localStorage) per a coses tècniques necessàries perquè la web funcioni:</p>
+<table><tr><th>Nom</th><th>Per a què</th><th>Durada</th></tr>
+<tr><td>lswh-lang</td><td>Recordar l'idioma que has triat</td><td>Fins que l'esborris</td></tr>
+<tr><td>lswh-mock</td><td>Només a la versió de prova: guardar inscripcions de prova al teu navegador</td><td>Fins que l'esborris</td></tr></table>
+<p>Com que són estrictament necessaris per al servei que demanes, estan exempts de consentiment (art. 22.2 LSSI-CE), per això no et mostrem cap avís de cookies.</p>
+<h2>Com esborrar-ho</h2>
+<p>Pots esborrar aquestes dades des de la configuració de privacitat del teu navegador ("Esborra les dades de navegació" o "Dades de llocs web").</p>
+<p>Si en el futur afegim eines que necessitin el teu consentiment, actualitzarem aquesta política i te'l demanarem abans de fer-les servir.</p>`},
+notice:{t:"Avís legal",b:`
+<p>En compliment de l'article 10 de la Llei 34/2002, de serveis de la societat de la informació i de comerç electrònic (LSSI-CE), t'informem de les dades del titular d'aquesta web.</p>
+<h2>Titular</h2>
+<p>{org}, amb NIF {nif} i domicili a {address}. Correu de contacte: {email}. La web la gestiona l'AI Club, associació d'estudiants de La Salle – Universitat Ramon Llull.</p>
+<h2>Objecte</h2>
+<p>Aquesta web informa sobre la LSWinterHack 2027 i permet inscriure-s'hi com a hacker, mentor o patrocinador. L'ús de la web és gratuït.</p>
+<h2>Propietat intel·lectual</h2>
+<p>Els textos, dissenys, il·lustracions, models 3D i logotips d'aquesta web pertanyen a l'AI Club o als seus autors i no es poden reproduir sense permís. Les marques de tercers pertanyen als seus titulars.</p>
+<h2>Responsabilitat</h2>
+<p>Intentem que la informació estigui al dia, però algunes dades (horaris, reptes, empreses i premis) són provisionals i poden canviar. No ens fem responsables del contingut de les webs externes que enllacem.</p>
+<h2>Llei aplicable</h2>
+<p>Aquesta web es regeix per la legislació espanyola. Per a qualsevol conflicte, les parts se sotmeten als jutjats i tribunals de Barcelona, llevat que la llei estableixi una altra cosa.</p>`}
+}
+};
+let lang = "en";
+try { const s = localStorage.getItem("lswh-lang"); if (T[s]) lang = s; } catch (e) {}
+const esc = s => String(s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const t = (k, v) => { let s = (T[lang][k] ?? T.en[k] ?? k); if (v) for (const x in v) s = s.split("{" + x + "}").join(v[x]); return s; };
+const orgVal = k => CONFIG.ORG[k] ? esc(CONFIG.ORG[k]) : `<span class="pending">${esc(t("pend"))}</span>`;
+const mailto = k => CONFIG.ORG[k] ? `<a href="mailto:${esc(CONFIG.ORG[k])}">${esc(CONFIG.ORG[k])}</a>` : orgVal(k);
+const link = (href, txt, newTab) => `<a href="${href}" ${href.startsWith("http") || newTab ? 'target="_blank" rel="noopener"' : ""}>${esc(txt)}</a>`;
+
+function applyLang() {
+  document.documentElement.lang = lang;
+  document.querySelectorAll("[data-i]").forEach(el => { el.textContent = t(el.dataset.i); });
+  document.querySelectorAll(".langs button").forEach(b => b.setAttribute("aria-pressed", b.dataset.lang === lang));
+  if (document.body.classList.contains("applying")) renderForm();
+  if (document.body.classList.contains("reading")) renderDoc();
+  if (window.sfxLabel) sfxLabel();
+}
+document.querySelectorAll(".langs button").forEach(b => b.addEventListener("click", () => {
+  // keep the same block in view when the texts change length
+  const hh = document.querySelector("header").offsetHeight;
+  const mid = (hh + innerHeight) / 2, blocks = [...document.querySelectorAll("main .panel, main .band h2, main .band .wrap > *")].filter(el => el.offsetParent);
+  const keep = blocks.find(el => { const r = el.getBoundingClientRect(); return r.top <= mid && r.bottom >= mid; }) || blocks.find(el => el.getBoundingClientRect().bottom > hh + 8);
+  const before = keep ? keep.getBoundingClientRect().top : 0;
+  lang = b.dataset.lang; try { localStorage.setItem("lswh-lang", lang); } catch (e) {} applyLang();
+  if (keep) window.scrollBy({top: keep.getBoundingClientRect().top - before, behavior: "instant"});
+}));
+
+/* mobile menu */
+const menuBtn = document.querySelector("[data-menu]"), mnav = document.getElementById("mnav");
+function setMenu(open) { mnav.classList.toggle("open", open); menuBtn.setAttribute("aria-expanded", open); }
+menuBtn.addEventListener("click", () => setMenu(!mnav.classList.contains("open")));
+mnav.addEventListener("click", e => { if (e.target.closest("a")) setMenu(false); });
+
+/* ---------- legal documents ---------- */
+const DOCS = ["conduct", "privacy", "cookies", "notice"];
+let doc = null;
+function renderDoc() {
+  const d = (LEGAL[lang] || LEGAL.es)[doc];
+  const fill = s => s.replace(/\{org\}/g, orgVal("name")).replace(/\{nif\}/g, orgVal("nif")).replace(/\{address\}/g, orgVal("address"))
+    .replace(/\{email\}/g, mailto("email")).replace(/\{dpo\}/g, mailto("dpo")).replace(/\{rights\}/g, mailto("rights")).replace(/\{conduct\}/g, mailto("conductEmail")).replace(/\{months\}/g, CONFIG.RETENTION_MONTHS);
+  const nav = DOCS.map(k => `<a href="#legal-${k}" ${k === doc ? 'aria-current="page"' : ""}>${esc((LEGAL[lang] || LEGAL.es)[k].t)}</a>`).join("");
+  document.getElementById("docbody").innerHTML = `<button class="back" data-home>← ${esc(t("doc_back"))}</button><nav class="docnav" aria-label="Legal">${nav}</nav><h1>${esc(d.t)}</h1><p class="updated">${esc(t("doc_updated", {d: CONFIG.UPDATED}))}</p>${fill(d.b)}`;
+}
+
+/* ---------- registration ---------- */
+const UNIS = ["La Salle – URL", "IQS – URL", "Blanquerna – URL", "Esade – URL", "Facultat de Filosofia – URL", "Fundació Pere Tarrés – URL", "Observatori de l'Ebre – URL", "Vidal i Barraquer – URL"];
+const S_PERSONAL = {name:"st_personal", fields:[["first","text",1],["last","text",1],["email","email",1]]};
+const S_STUDIES = {name:"st_studies", fields:[["uni","uni",1],["degree","text",1,"degree_ph"],["year","year",1]]};
+const S_EVENT = {name:"st_event", fields:[["diet","diet",1],["links","url",0]]};
+const S_CONSENT = {name:"st_consent", fields:[["accept","accept",1]]};
+const FLOWS = {
+  create: [{name:"st_team", fields:[["team_name","text",1]]}, S_PERSONAL, S_STUDIES, S_EVENT, S_CONSENT],
+  join: [{name:"st_code", fields:[["code","code",1]]}, S_PERSONAL, S_STUDIES, S_EVENT, S_CONSENT],
+  solo: [S_PERSONAL, S_STUDIES, S_EVENT, S_CONSENT],
+  mentor: [S_PERSONAL, {name:"st_pro", fields:[["org","text",1],["area","area",1],["days","days",1],["diet","diet",1]]}, S_CONSENT],
+  sponsor: [{name:"st_company", fields:[["company","text",1],["contact","text",1],["role_title","text",0],["email","email",1],["interest","interest",1],["message","textarea",0]]}, S_CONSENT]
+};
+let flow = "hacker", mode = null, step = 0, data = {}, team = null, result = null, busy = false;
+const form = document.getElementById("form");
+const steps = () => FLOWS[flow === "hacker" ? mode : flow];
+
+/* --- API: one endpoint (Power Automate), or a local mock for the prototype --- */
+const ALPHA = "ABCDEFGHJKLMNPQRSTUVWXYZ23456789";
+const newCode = () => { let s = ""; const r = crypto.getRandomValues(new Uint32Array(8)); for (let i = 0; i < 8; i++) s += ALPHA[r[i] % ALPHA.length] + (i === 3 ? "-" : ""); return s; };
+const normCode = c => { const s = String(c || "").toUpperCase().replace(/[^A-Z0-9]/g, ""); return s.length === 8 ? s.slice(0, 4) + "-" + s.slice(4) : s; };
+function mockDB() { try { return JSON.parse(localStorage.getItem("lswh-mock")) || {teams:{}, emails:[]}; } catch (e) { return {teams:{}, emails:[]}; } }
+function mockSave(db) { try { localStorage.setItem("lswh-mock", JSON.stringify(db)); } catch (e) {} }
+async function mockApi(b) {
+  await new Promise(r => setTimeout(r, 400));
+  const db = mockDB(), email = b.person && b.person.email;
+  if (email && db.emails.includes(email)) return {error: "email_taken"};
+  if (b.action === "lookup_team") { const tm = db.teams[b.code]; return tm ? {name: tm.name, members: tm.members.length, max: CONFIG.MAX_TEAM} : {error: "not_found"}; }
+  if (b.action === "create_team") {
+    if (Object.values(db.teams).some(x => x.name.toLowerCase() === b.team_name.toLowerCase())) return {error: "name_taken"};
+    if (db.teams[b.code]) return {error: "code_taken"};
+    db.teams[b.code] = {name: b.team_name, members: [email]}; db.emails.push(email); mockSave(db);
+    return {code: b.code, name: b.team_name, members: 1, max: CONFIG.MAX_TEAM};
+  }
+  if (b.action === "join_team") {
+    const tm = db.teams[b.code]; if (!tm) return {error: "not_found"}; if (tm.members.length >= CONFIG.MAX_TEAM) return {error: "full"};
+    tm.members.push(email); db.emails.push(email); mockSave(db);
+    return {name: tm.name, members: tm.members.length, max: CONFIG.MAX_TEAM};
+  }
+  if (email) { db.emails.push(email); mockSave(db); }
+  return {ok: true};
+}
+async function api(body) {
+  let j;
+  if (!CONFIG.API_URL) j = await mockApi(body);
+  else {
+    const r = await fetch(CONFIG.API_URL, {method: "POST", headers: {"Content-Type": "text/plain;charset=UTF-8"}, body: JSON.stringify(body)});
+    j = await r.json().catch(() => ({error: "error"}));
+    if (!r.ok && !j.error) j.error = "error";
+  }
+  if (j.error) throw Object.assign(new Error(j.error), {code: j.error});
+  return j;
+}
+const ERR = {not_found: "code_bad", full: "code_full", email_taken: "email_dup", name_taken: "name_dup"};
+
+/* --- rendering --- */
+function opts(name, list, type, req) {
+  return '<div class="opts">' + list.map(([v, k]) =>
+    `<label><input type="${type}" name="${name}" value="${v}" ${type==="radio"&&req?"required":""} ${[].concat(data[name]||[]).includes(v)?"checked":""}>${esc(t(k))}</label>`).join("") + "</div>";
+}
+function checkbox(name, html) { return `<label class="check"><input type="checkbox" name="${name}" ${data[name]?"checked":""}><span>${html}</span></label>`; }
+function fieldHTML([key, type, req, ph]) {
+  const star = req ? ' <span class="req" aria-hidden="true">*</span>' : ` <span class="opt-tag">${esc(t("optional"))}</span>`;
+  const val = esc(data[key] || "");
+  const err = `<div class="err">${esc(t("req"))}</div>`;
+  if (type === "code")
+    return `<div class="field" data-k="code"><label for="f-code">${esc(t("code"))}${star}</label><input id="f-code" name="code" type="text" class="codein" value="${val}" placeholder="${esc(t("code_ph"))}" autocomplete="off" autocapitalize="characters" spellcheck="false" maxlength="9" required>${err}</div>`;
+  if (type === "text" || type === "email" || type === "url")
+    return `<div class="field" data-k="${key}"><label for="f-${key}">${esc(t(key))}${star}</label><input id="f-${key}" name="${key}" type="${type}" value="${val}" ${ph?`placeholder="${esc(t(ph))}"`:""} ${req?"required":""} autocomplete="${{first:"given-name",last:"family-name",email:"email",company:"organization",org:"organization"}[key]||"off"}">${err}</div>`;
+  if (type === "textarea")
+    return `<div class="field" data-k="${key}"><label for="f-${key}">${esc(t(key))}${star}</label><textarea id="f-${key}" name="${key}">${val}</textarea></div>`;
+  if (type === "uni" || type === "year" || type === "area") {
+    const list = type === "uni" ? UNIS.map(u => [u, u]).concat([["other", t("other")]])
+      : type === "year" ? ["y1","y2","y3","y4","y5","ym","yp"].map(k => [k, t(k)])
+      : ["a_soft","a_ai","a_design","a_biz","a_hw"].map(k => [k, t(k)]);
+    return `<div class="field" data-k="${key}"><label for="f-${key}">${esc(t(key))}${star}</label><select id="f-${key}" name="${key}" required><option value="">${esc(t(key+"_ph"))}</option>${list.map(([v,l])=>`<option value="${esc(v)}" ${data[key]===v?"selected":""}>${esc(l)}</option>`).join("")}</select>${err}</div>`
+      + (type === "uni" ? `<div class="field" data-k="uni_other" ${data.uni==="other"?"":"hidden"}><label for="f-uni_other">${esc(t("other"))}</label><input id="f-uni_other" name="uni_other" type="text" value="${esc(data.uni_other||"")}"></div>` : "");
+  }
+  if (type === "diet")
+    return `<fieldset data-k="diet"><legend>${esc(t("diet"))}${star}</legend>${opts("diet",[["none","diet_none"],["veg","diet_veg"],["vegan","diet_vegan"],["gf","diet_gf"],["other","diet_other"]],"radio",1)}<div class="err">${esc(t("req"))}</div></fieldset>
+      <div data-k="diet_txt" ${data.diet==="other"?"":"hidden"}><div class="field"><label for="f-diet_txt">${esc(t("diet_txt"))}</label><input id="f-diet_txt" name="diet_txt" type="text" value="${esc(data.diet_txt||"")}"></div>${checkbox("health", esc(t("health")))}<div class="err">${esc(t("health_err"))}</div></div>`;
+  if (type === "days")
+    return `<fieldset data-k="days"><legend>${esc(t("days"))}${star}</legend>${opts("days",[["d1","d1"],["d2","d2"]],"checkbox")}<div class="err">${esc(t("req"))}</div></fieldset>`;
+  if (type === "interest")
+    return `<fieldset data-k="interest"><legend>${esc(t("interest"))}${star}</legend>${opts("interest",[["chal","i_chal"],["food","i_food"],["mat","i_mat"],["other","i_other"]],"checkbox")}<div class="err">${esc(t("req"))}</div></fieldset>`;
+  if (type === "accept") {
+    const coc = link("#legal-conduct", t("l_coc"), 1), priv = link("#legal-privacy", t("l_priv"), 1);
+    let h = `<div data-k="accept">`;
+    if (flow !== "sponsor") h += checkbox("c_age", esc(t("c_age"))) + checkbox("c_coc", t("c_coc", {coc}));
+    h += checkbox("c_priv", t("c_priv", {priv}));
+    h += `<div class="err">${esc(t("c_err"))}</div></div>`;
+    if (flow !== "sponsor") h += checkbox("c_img", esc(t("c_img")));
+    h += `<p class="info1">${t("info1", {org: orgVal("name"), email: mailto("rights"), priv})}</p>`;
+    return h;
+  }
+  return "";
+}
+const proto = () => CONFIG.API_URL ? "" : `<p class="proto">${esc(t("proto"))}</p>`;
+const inviteLink = code => location.href.split("#")[0] + "#team-" + code;
+function renderForm() {
+  document.getElementById("artTitle").textContent = t("r_" + flow);
+  document.getElementById("artSub").textContent = t("art_" + flow);
+  const back = `<button class="back" data-home>← ${esc(t("back"))}</button>`;
+  form.classList.toggle("soon", !CONFIG.REGISTRATION_OPEN);
+  if (!CONFIG.REGISTRATION_OPEN) {
+    form.innerHTML = `${back}<div class="done"><h3>${esc(t("soon_t"))}</h3><p>${esc(t("soon_p"))}</p><p>${esc(t("soon_sp"))} ${mailto("email")}.</p><button class="btn dark" data-home>${esc(t("done_btn"))}</button></div>`;
+    return;
+  }
+  if (flow === "hacker" && !mode) {
+    form.innerHTML = `${back}<h3>${esc(t("st_mode"))}</h3><div class="modes">
+      ${[["create","m_create","m_create_p"],["join","m_join","m_join_p"],["solo","m_solo","m_solo_p"]].map(([m,a,b]) =>
+        `<button type="button" class="mode" data-mode="${m}"><b>${esc(t(a))}</b><span>${esc(t(b))}</span></button>`).join("")}</div>${proto()}`;
+    return;
+  }
+  if (result) { form.innerHTML = doneHTML(); return; }
+  const st = steps(), s = st[step];
+  const info = team && mode === "join" && step > 0 ? `<p class="teaminfo">${esc(t("joining", {team: team.name, n: team.members, max: team.max}))}</p>` : "";
+  form.innerHTML = `${back}
+    <div class="stepname">${esc(t("step", {a: step + 1, b: st.length}))}</div>
+    <h3>${esc(t(s.name))}</h3>
+    <div class="steps">${st.map((_, i) => `<span class="${i <= step ? "on" : ""}"></span>`).join("")}</div>${info}
+    <form novalidate>${s.fields.map(fieldHTML).join("")}
+    <div class="formerr" role="alert"></div>
+    <div class="formnav"><button type="button" class="btn dark" data-prev>${esc(t("prev"))}</button>
+    <button type="submit" class="btn pink">${esc(t(step === st.length - 1 ? "send" : "next"))}</button></div></form>${proto()}`;
+}
+function doneHTML() {
+  const home = `<button class="btn dark" data-home>${esc(t("done_btn"))}</button>`;
+  if (mode === "create") return `<div class="done"><h3>${esc(t("done_create", {team: result.name}))}</h3><p>${esc(t("done_create_p"))}</p>
+    <div class="codebox"><span>${esc(result.code)}</span></div>
+    <div class="formnav" style="justify-content:flex-start"><button class="btn pink" data-copy="${esc(result.code)}">${esc(t("copy"))}</button><button class="btn dark" data-copy="${esc(inviteLink(result.code))}">${esc(t("copy_link"))}</button></div>${proto()}</div>`;
+  if (mode === "join") return `<div class="done"><h3>${esc(t("done_join_t"))}</h3><p>${esc(t("done_join", {team: result.name, n: result.members, max: result.max, e: data.email}))}</p>${home}${proto()}</div>`;
+  const key = flow === "hacker" ? "done_solo" : "done_" + flow;
+  return `<div class="done"><h3>${esc(t("done_t"))}</h3><p>${esc(t(key, {n: data.first || data.contact || "", e: data.email || ""}))}</p>${home}${proto()}</div>`;
+}
+const BOXES = ["c_age","c_coc","c_priv","c_img","health"];
+function collect(f) {
+  const fd = new FormData(f);
+  for (const el of f.elements) {
+    if (!el.name) continue;
+    if (BOXES.includes(el.name)) data[el.name] = el.checked;
+    else if (el.type === "checkbox") data[el.name] = fd.getAll(el.name);
+    else if (el.type === "radio") data[el.name] = fd.get(el.name) || "";
+    else data[el.name] = el.value.trim();
+  }
+}
+function markBad(f, key, msg) {
+  const box = f.querySelector(`[data-k="${key}"]`); if (!box) return;
+  box.classList.add("bad"); const e = box.querySelector(".err"); if (e) e.textContent = msg;
+  const inp = box.querySelector("input,select"); if (inp) inp.focus();
+}
+function validate(f) {
+  let ok = true;
+  const check = (key, bad, msg) => {
+    const box = f.querySelector(`[data-k="${key}"]`); if (!box) return;
+    box.classList.toggle("bad", bad);
+    const e = box.querySelector(":scope > .err, .err"); if (e && msg) e.textContent = msg;
+    if (bad && ok) { ok = false; const inp = box.querySelector("input,select"); if (inp) inp.focus(); }
+  };
+  for (const [key, type, req] of steps()[step].fields) {
+    let bad = false, msg = t("req");
+    if (type === "accept") {
+      const need = ["c_priv"].concat(flow !== "sponsor" ? ["c_age","c_coc"] : []);
+      check(key, need.some(k => !data[k]), t("c_err")); continue;
+    }
+    if (req) { const v = data[key]; bad = Array.isArray(v) ? !v.length : !v; }
+    if (!bad && type === "email" && data[key] && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(data[key])) { bad = true; msg = t("bademail"); }
+    if (!bad && type === "code" && normCode(data.code).length !== 9) { bad = true; msg = t("code_bad"); }
+    check(key, bad, msg);
+    if (type === "diet") check("diet_txt", data.diet === "other" && !!data.diet_txt && !data.health, t("health_err"));
+  }
+  return ok;
+}
+function person() {
+  const p = {}; for (const k of ["first","last","email","uni","uni_other","degree","year","diet","links","org","area","days","company","contact","role_title","interest","message"]) if (data[k] !== undefined && data[k] !== "") p[k] = Array.isArray(data[k]) ? data[k].join(", ") : data[k];
+  if (data.diet === "other" && data.health && data.diet_txt) p.diet_txt = data.diet_txt;
+  p.email = (p.email || "").toLowerCase(); p.lang = lang;
+  p.accept_age = !!data.c_age; p.accept_coc = !!data.c_coc; p.accept_privacy = !!data.c_priv; p.consent_images = !!data.c_img; p.consent_health = !!(data.health && p.diet_txt);
+  return p;
+}
+form.addEventListener("submit", async e => {
+  e.preventDefault(); if (busy) return;
+  const f = e.target; collect(f); if (!validate(f)) return;
+  const st = steps(), last = step === st.length - 1, isCode = st[step].fields[0][1] === "code";
+  if (!last && !isCode) { step++; renderForm(); window.scrollTo(0, 0); return; }
+  const btn = f.querySelector("[type=submit]"), label = btn.textContent, ferr = f.querySelector(".formerr");
+  busy = true; btn.disabled = true; btn.textContent = t(isCode ? "checking" : "sending"); ferr.textContent = "";
+  try {
+    if (isCode) {
+      data.code = normCode(data.code);
+      team = await api({action: "lookup_team", code: data.code});
+      if (team.members >= team.max) throw Object.assign(new Error("full"), {code: "full"});
+      step++;
+    } else if (mode === "create") {
+      for (let i = 0; i < 4; i++) {
+        try { result = await api({action: "create_team", code: newCode(), team_name: data.team_name, person: person()}); break; }
+        catch (err) { if (err.code !== "code_taken" || i === 3) throw err; }
+      }
+    }
+    else if (mode === "join") result = await api({action: "join_team", code: data.code, person: person()});
+    else result = await api({action: "register", type: flow === "hacker" ? "solo" : flow, person: person()});
+    busy = false; renderForm(); window.scrollTo(0, 0);
+  } catch (err) {
+    busy = false; btn.disabled = false; btn.textContent = label;
+    const k = ERR[err.code];
+    if (k === "code_bad" || k === "code_full") { if (isCode) markBad(f, "code", t(k)); else { step = 0; renderForm(); markBad(form.querySelector("form"), "code", t(k)); } }
+    else if (k === "email_dup") { step = steps().findIndex(s => s.fields.some(x => x[0] === "email")); renderForm(); markBad(form.querySelector("form"), "email", t(k)); }
+    else if (k === "name_dup") { step = 0; renderForm(); markBad(form.querySelector("form"), "team_name", t(k)); }
+    else ferr.textContent = t("send_err");
+  }
+});
+form.addEventListener("input", e => { if (e.target.name === "code") e.target.value = e.target.value.toUpperCase().replace(/[^A-Z0-9-]/g, ""); });
+form.addEventListener("change", e => {
+  const n = e.target.name, f = e.target.form; if (!f) return;
+  collect(f);
+  const show = (k, on) => { const el = f.querySelector(`[data-k="${k}"]`); if (el) el.hidden = !on; };
+  if (n === "uni") show("uni_other", data.uni === "other");
+  if (n === "diet") show("diet_txt", data.diet === "other");
+});
+document.addEventListener("click", e => {
+  const go = e.target.closest("[data-go]"), home = e.target.closest("[data-home]"), prev = e.target.closest("[data-prev]"), md = e.target.closest("[data-mode]"), cp = e.target.closest("[data-copy]");
+  if (go) { e.preventDefault(); start(go.dataset.go); history.pushState("", "", "#apply"); }
+  else if (md) { mode = md.dataset.mode; step = 0; renderForm(); }
+  else if (cp) { const txt = cp.dataset.copy, old = cp.textContent; Promise.resolve().then(() => navigator.clipboard.writeText(txt)).then(() => { cp.textContent = t("copied"); setTimeout(() => cp.textContent = old, 1500); }).catch(() => { cp.textContent = txt; }); }
+  else if (prev) { collect(form.querySelector("form")); if (step > 0) step--; else if (flow === "hacker") mode = null; else { goHome(); return; } renderForm(); }
+  else if (home) { e.preventDefault(); goHome(); }
+});
+/* section links: centre the section's panel in the space below the header */
+document.addEventListener("click", e => {
+  const a = e.target.closest('a[href^="#"]'); if (!a) return;
+  const id = a.getAttribute("href").slice(1);
+  const sec = id && document.getElementById(id);
+  if (!sec || !sec.closest("main")) return;
+  e.preventDefault();
+  const menu = document.getElementById("mnav"); if (menu && menu.classList.contains("open")) document.querySelector("[data-menu]")?.click();
+  const wasOverlay = document.body.classList.contains("applying") || document.body.classList.contains("reading");
+  if (wasOverlay) closeAll();
+  history.pushState("", "", "#" + id);
+  requestAnimationFrame(() => scrollToSection(sec, wasOverlay ? "auto" : "smooth"));
+});
+function scrollToSection(sec, behavior) {
+  const hh = document.querySelector("header").offsetHeight;
+  const panel = sec.querySelector(".panel"), el = panel || sec.querySelector("h2") || sec;
+  const r = el.getBoundingClientRect(), avail = innerHeight - hh;
+  const gap = panel ? (r.height < avail - 64 ? (avail - r.height) / 2 : 32) : 56;
+  const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  window.scrollTo({top: Math.max(0, scrollY + r.top - hh - gap), behavior: reduce ? "auto" : behavior});
+}
+function goHome() { history.pushState("", "", location.pathname + location.search); closeAll(); window.scrollTo(0, 0); }
+function start(f, m = null) { flow = f; mode = m; step = 0; data = {}; team = null; result = null; busy = false; document.body.classList.remove("reading"); document.body.classList.add("applying"); renderForm(); window.scrollTo(0, 0); }
+function closeAll() { document.body.classList.remove("applying", "reading"); }
+function route() {
+  const h = location.hash;
+  if (h.startsWith("#team-")) { start("hacker", "join"); data.code = normCode(h.slice(6)); renderForm(); }
+  else if (h === "#apply") { if (!document.body.classList.contains("applying")) start("hacker"); }
+  else if (h.startsWith("#legal-") && DOCS.includes(h.slice(7))) { doc = h.slice(7); document.body.classList.remove("applying"); document.body.classList.add("reading"); renderDoc(); window.scrollTo(0, 0); }
+  else if (document.body.classList.contains("applying") || document.body.classList.contains("reading")) { closeAll(); }
+}
+addEventListener("hashchange", route);
+addEventListener("popstate", route);
+route();
+applyLang();
+}
+</script>
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"}}</script>
+<script type="module">
+import * as THREE from "three";
+import { GLTFLoader } from "three/addons/loaders/GLTFLoader.js";
+import { EffectComposer } from "three/addons/postprocessing/EffectComposer.js";
+import { RenderPass } from "three/addons/postprocessing/RenderPass.js";
+import { UnrealBloomPass } from "three/addons/postprocessing/UnrealBloomPass.js";
+import { OutputPass } from "three/addons/postprocessing/OutputPass.js";
+{
+const canvas = document.getElementById("scene");
+const status = document.getElementById("loadmsg");
+const small = innerWidth < 760 || (navigator.deviceMemory && navigator.deviceMemory <= 4);
+const renderer = new THREE.WebGLRenderer({ canvas, antialias: !small, powerPreference: "high-performance" });
+renderer.setPixelRatio(Math.min(devicePixelRatio, small ? 1 : 1.5));
+renderer.shadowMap.enabled = !small;
+renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+renderer.toneMapping = THREE.ACESFilmicToneMapping;
+renderer.toneMappingExposure = 1.05;
+const scene = new THREE.Scene();
+scene.background = new THREE.Color(0x14122B);
+scene.fog = new THREE.FogExp2(0x14122B, 0.012);
+const camera = new THREE.PerspectiveCamera(40, 1, 0.1, 300);
+camera.position.set(0, 4.5, 36);
+
+// lights: cool moon, pink glow from Null, lime lantern
+scene.add(new THREE.HemisphereLight(0xC4BEE8, 0x2A2440, 0.85));
+const moon = new THREE.DirectionalLight(0xD9D2FF, 1.7);
+moon.position.set(-14, 26, 18); moon.castShadow = !small;
+moon.shadow.mapSize.set(2048, 2048);
+Object.assign(moon.shadow.camera, { left: -30, right: 30, top: 30, bottom: -30, near: 1, far: 90 });
+moon.shadow.bias = -0.0008;
+scene.add(moon);
+const nullGlow = new THREE.PointLight(0xFF4F8B, 380, 60, 1.6); nullGlow.position.set(0, 19, -26); scene.add(nullGlow);
+const baseGlow = new THREE.PointLight(0xFF4F8B, 40, 20, 1.8); baseGlow.position.set(0, 3, -21); scene.add(baseGlow);
+const lanternLight = new THREE.PointLight(0xD7FF3A, 6, 8, 2); scene.add(lanternLight);
+
+const composer = new EffectComposer(renderer);
+composer.addPass(new RenderPass(scene, camera));
+const bloom = new UnrealBloomPass(new THREE.Vector2(1, 1), 0.42, 0.45, 0.88);
+composer.addPass(bloom);
+composer.addPass(new OutputPass());
+
+/* the city, modelled in Blender */
+let eyeGlint = null, glintHome = null, lantern = null, nullSky = null, nullShell = null, nullDebris = [], nullHome = null;
+const windows = [], leds = [], survivors = [];
+function onCity(gltf) {
+  const root = gltf.scene;
+  root.traverse(o => {
+    if (!o.isMesh) return;
+    const m = o.material, name = m.name || "";
+    o.castShadow = !small && !/Snow|Ground|Window|LED|Eye|Lantern/.test(name);
+    o.receiveShadow = !small;
+    if (/Window_Lit|Window_Warm/.test(name)) { o.material = m.clone(); o.userData.base = o.material.emissiveIntensity; o.userData.phase = Math.random() * 10; windows.push(o); }
+    if (/LED_Pink/.test(name)) leds.push(o);
+  });
+  nullSky = root.getObjectByName("Null_Sky"); if (nullSky) nullHome = nullSky.position.clone();
+  nullShell = root.getObjectByName("Null_Shell");
+  ["Null_Debris", "Null_Sparks", "Null_Orbit"].forEach(n => { const o = root.getObjectByName(n); if (o) nullDebris.push(o); });
+  eyeGlint = root.getObjectByName("Null_EyeGlint");
+  if (eyeGlint) glintHome = eyeGlint.position.clone();
+  lantern = root.getObjectByName("Survivor03_Lantern");
+  ["Survivor01", "Survivor02", "Survivor03"].forEach(n => { const s = root.getObjectByName(n); if (s) survivors.push(s); });
+  scene.add(root);
+  if (status) status.remove();
+}
+// the page may not fetch data: URIs, so the embedded buffer is decoded here and parsed as a GLB in memory
+(async () => {
+  try {
+    if (status) status.textContent = "Loading city…";
+    const js = await (await fetch("assets/winter_city.json")).json();
+    const b64 = js.buffers[0].uri.split(",")[1];
+    const raw = atob(b64), bin = new Uint8Array(raw.length);
+    for (let i = 0; i < raw.length; i++) bin[i] = raw.charCodeAt(i);
+    delete js.buffers[0].uri;
+    js.buffers[0].byteLength = bin.length;
+    const jsonBytes = new TextEncoder().encode(JSON.stringify(js));
+    const jPad = (4 - jsonBytes.length % 4) % 4, bPad = (4 - bin.length % 4) % 4;
+    const jl = jsonBytes.length + jPad, bl = bin.length + bPad, total = 12 + 8 + jl + 8 + bl;
+    const out = new Uint8Array(total), dv = new DataView(out.buffer);
+    dv.setUint32(0, 0x46546C67, true); dv.setUint32(4, 2, true); dv.setUint32(8, total, true);
+    dv.setUint32(12, jl, true); dv.setUint32(16, 0x4E4F534A, true);
+    out.set(jsonBytes, 20); out.fill(0x20, 20 + jsonBytes.length, 20 + jl);
+    dv.setUint32(20 + jl, bl, true); dv.setUint32(24 + jl, 0x004E4942, true);
+    out.set(bin, 28 + jl);
+    new GLTFLoader().parse(out.buffer, "", onCity, err => { console.error("city", err); if (status) status.textContent = ""; });
+  } catch (err) { console.error("city", err); if (status) status.textContent = ""; }
+})();
+
+
+/* falling snow */
+function flakes(n, size, spread, op) {
+  const p = new Float32Array(n * 3);
+  for (let i = 0; i < n; i++) { p[i * 3] = (Math.random() - 0.5) * spread; p[i * 3 + 1] = Math.random() * 30; p[i * 3 + 2] = (Math.random() - 0.65) * spread; }
+  const g = new THREE.BufferGeometry(); g.setAttribute("position", new THREE.BufferAttribute(p, 3));
+  const pts = new THREE.Points(g, new THREE.PointsMaterial({ color: 0xffffff, size, transparent: true, opacity: op, depthWrite: false }));
+  scene.add(pts); return pts;
+}
+const snowA = flakes(small ? 900 : 2200, 0.07, 70, 0.75), snowB = flakes(small ? 260 : 600, 0.14, 34, 0.9);
+function fall(pts, speed, dt, t) {
+  const a = pts.geometry.attributes.position;
+  for (let i = 0; i < a.count; i++) { let y = a.getY(i) - speed * dt; if (y < 0) y += 30; a.setY(i, y); a.setX(i, a.getX(i) + Math.sin(t * 0.7 + i) * 0.004); }
+  a.needsUpdate = true;
+}
+
+const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+const mouse = { x: 0, y: 0 };
+if (matchMedia("(hover: hover)").matches) addEventListener("pointermove", e => { mouse.x = e.clientX / innerWidth * 2 - 1; mouse.y = e.clientY / innerHeight * 2 - 1; });
+let lastW = 0, lastH = 0;
+function size() {
+  const w = innerWidth, h = canvas.clientHeight || innerHeight;
+  if (w === lastW && Math.abs(h - lastH) < 160 && lastH) return;
+  lastW = w; lastH = h;
+  renderer.setSize(w, h, false); composer.setSize(w, h); bloom.setSize(w, h);
+  camera.aspect = w / h; camera.fov = w < 700 ? 60 : 40; camera.updateProjectionMatrix();
+}
+addEventListener("resize", size); size();
+
+/* camera journey: one pose per section, blended by scroll */
+const V = (x, y, z) => new THREE.Vector3(x, y, z);
+const POSES = [
+  { id: null,       pos: V(0, 4.5, 36),   look: V(0, 16, -20),  sky: 0x14122B },
+  { id: "story",    pos: V(-7, 19, -10),  look: V(-8, 22, -30), sky: 0x14122B },
+  { id: "tracks",   pos: V(4, 3, 13),     look: V(-10, 8.5, -8), sky: 0x1A1533 },
+  { id: "schedule", pos: V(16, 30, 26),   look: V(-6, 4, -16),  sky: 0x3A2148 },
+  { id: "join",     pos: V(0.5, 2.1, 16), look: V(-1.5, 5, -10), sky: 0x14122B },
+  { id: "partners", pos: V(0.5, 2.1, 16), look: V(-1.5, 5, -10), sky: 0x14122B },
+];
+const APPLY_POSE = { pos: V(-2, 6, 30), look: V(12, 15, -25), sky: 0x14122B };
+const ease = x => x * x * (3 - 2 * x);
+const camPos = V(0, 4.5, 36), camLook = V(0, 16, -20), pPos = V(), pLook = V(), skyA = new THREE.Color(), skyB = new THREE.Color(), sky = new THREE.Color(0x14122B);
+function anchors() {
+  return POSES.map(p => {
+    if (!p.id) return innerHeight * 0.5;
+    const el = document.getElementById(p.id); if (!el) return Infinity;
+    return el.offsetTop + Math.min(el.offsetHeight, innerHeight) * 0.5;
+  });
+}
+// anchors are measured only while the main page is visible: on the form or a legal page every section reads 0
+let A = anchors();
+const remeasure = () => requestAnimationFrame(() => { if (!document.body.classList.contains("applying") && !document.body.classList.contains("reading")) A = anchors(); });
+let lastAW = innerWidth;
+addEventListener("resize", () => { if (innerWidth !== lastAW) { lastAW = innerWidth; remeasure(); } }); addEventListener("load", remeasure); setTimeout(remeasure, 1500);
+new MutationObserver(remeasure).observe(document.body, { attributes: true, attributeFilter: ["class"] });
+document.fonts && document.fonts.ready.then(remeasure);
+function targetPose() {
+  const b = document.body.classList;
+  if (b.contains("applying") || b.contains("reading")) { pPos.copy(APPLY_POSE.pos); pLook.copy(APPLY_POSE.look); skyB.set(APPLY_POSE.sky); sky.lerp(skyB, 0.05); return; }
+  if (!(A[1] > A[0])) A = anchors();
+  const s = scrollY + innerHeight * 0.5;
+  let i = 0; while (i < A.length - 2 && s >= A[i + 1]) i++;
+  const k = ease(Math.min(1, Math.max(0, (s - A[i]) / (A[i + 1] - A[i] || 1))));
+  pPos.lerpVectors(POSES[i].pos, POSES[i + 1].pos, k);
+  pLook.lerpVectors(POSES[i].look, POSES[i + 1].look, k);
+  skyA.set(POSES[i].sky); skyB.set(POSES[i + 1].sky); sky.copy(skyA).lerp(skyB, k);
+}
+const clock = new THREE.Clock(), v = new THREE.Vector3();
+function frame() {
+  requestAnimationFrame(frame);
+  if (document.hidden) return;
+  const dt = Math.min(clock.getDelta(), 0.05), t = clock.elapsedTime;
+  targetPose();
+  pPos.x += mouse.x * 2.2 * (1 - Math.min(1, scrollY / innerHeight) * 0.7);
+  pPos.y += -mouse.y * 0.8;
+  const follow = 1 - Math.exp(-dt * (reduce ? 8 : 3.5));
+  camPos.lerp(pPos, follow); camLook.lerp(pLook, follow);
+  camera.position.copy(camPos);
+  camera.lookAt(camLook);
+  scene.background.copy(sky); scene.fog.color.copy(sky);
+
+
+  if (eyeGlint && glintHome) { v.copy(glintHome); v.x += mouse.x * 0.09; v.y += -mouse.y * 0.05; eyeGlint.position.lerp(v, 0.1); }
+  if (!reduce) {
+    fall(snowA, 1.4, dt, t); fall(snowB, 2.4, dt, t);
+    windows.forEach(w => { w.material.emissiveIntensity = w.userData.base * (0.55 + 0.45 * Math.max(0, Math.sin(t * 0.8 + w.userData.phase))); });
+    leds.forEach((l, i) => { l.visible = Math.sin(t * 6 + i * 1.7) > -0.7; });
+    nullGlow.intensity = 360 + Math.sin(t * 1.6) * 70;
+    if (nullShell) nullShell.rotation.z += dt * 0.25;
+    nullDebris.forEach((o, i) => { o.rotation.y += dt * (i === 2 ? 0.05 : -0.12); });
+    if (nullSky && nullHome) nullSky.position.y = nullHome.y + Math.sin(t * 0.6) * 0.6;
+    survivors.forEach((s, i) => { s.position.y = Math.abs(Math.sin(t * 2.6 + i)) * 0.05; });
+  }
+  if (lantern) { lantern.getWorldPosition(v); lanternLight.position.copy(v); lanternLight.intensity = 5 + Math.sin(t * 9) * 0.6; }
+  composer.render();
+}
+frame();
+}
+</script>
+<script>
+/* sound effects: tiny 8-bit sounds made with the Web Audio API (no files). Off/on is remembered per browser. */
+{
+  const btn = document.querySelector(".sound-btn");
+  let on = true; try { on = localStorage.getItem("lswh-sound") !== "off"; } catch (e) {}
+  let ac = null, master = null, novaDone = false;
+  const ctx = () => {
+    if (!ac) { const C = window.AudioContext || window.webkitAudioContext; if (!C) return null; ac = new C(); master = ac.createGain(); master.gain.value = 0.32; master.connect(ac.destination); }
+    if (ac.state === "suspended") ac.resume();
+    return ac;
+  };
+  // one note: type, start/end frequency, length, volume, delay
+  function tone(type, f1, f2, len, vol = 0.12, delay = 0) {
+    const a = ctx(); if (!a) return;
+    const t = a.currentTime + delay, o = a.createOscillator(), g = a.createGain();
+    o.type = type; o.frequency.setValueAtTime(f1, t); if (f2 !== f1) o.frequency.exponentialRampToValueAtTime(f2, t + len);
+    g.gain.setValueAtTime(0.0001, t); g.gain.exponentialRampToValueAtTime(vol, t + 0.008); g.gain.exponentialRampToValueAtTime(0.0001, t + len);
+    o.connect(g); g.connect(master); o.start(t); o.stop(t + len + 0.02);
+  }
+  const SFX = {
+    blip:  () => { tone("square", 660, 990, 0.07, 0.07); },
+    tick:  () => { tone("triangle", 880, 700, 0.045, 0.12); },
+    open:  () => { tone("sine", 320, 720, 0.09, 0.16); },
+    close: () => { tone("sine", 620, 300, 0.08, 0.12); },
+    start: () => { [523, 659, 784, 1047].forEach((f, i) => tone("square", f, f, 0.07, 0.06, i * 0.06)); },
+    nova:  () => { [1046, 1318, 1568].forEach((f, i) => tone("triangle", f, f * 1.01, 0.09, 0.1, i * 0.11)); tone("sine", 2093, 1568, 0.25, 0.05, 0.36); },
+    on:    () => { tone("square", 523, 523, 0.06, 0.06); tone("square", 784, 784, 0.08, 0.06, 0.07); },
+  };
+  const play = n => { if (on && SFX[n]) SFX[n](); };
+  window.sfx = play;
+  const LBL = {en: ["Sound on", "Sound off"], ca: ["So activat", "So desactivat"], es: ["Sonido activado", "Sonido desactivado"]};
+  window.sfxLabel = () => { const l = (LBL[document.documentElement.lang] || LBL.en)[on ? 0 : 1]; btn.setAttribute("aria-label", l); btn.title = l; btn.setAttribute("aria-pressed", on); };
+  sfxLabel();
+  btn.addEventListener("click", () => {
+    on = !on; try { localStorage.setItem("lswh-sound", on ? "on" : "off"); } catch (e) {}
+    sfxLabel(); if (on) SFX.on();
+  });
+  // what each control sounds like
+  document.addEventListener("click", e => {
+    const el = e.target.closest("button, a, summary"); if (!el || el === btn) return;
+    if (el.matches("summary")) return play(el.parentElement.open ? "close" : "open");
+    if (el.matches("[data-go]")) return play("start");
+    if (el.matches("[data-lang], [data-menu]") || (el.matches("a") && (el.getAttribute("href") || "").startsWith("#"))) return play("tick");
+    if (el.matches("button, .btn")) return play("blip");
+  }, true);
+  // Nova's incoming transmission, once, the first time the story comes into view after the visitor has interacted
+  const story = document.querySelector("#story .panel");
+  if (story && "IntersectionObserver" in window) new IntersectionObserver((es, io) => {
+    if (es.some(x => x.isIntersecting) && ac && !novaDone) { novaDone = true; play("nova"); io.disconnect(); }
+  }, {threshold: 0.45}).observe(story);
+}
+</script>
 </body>
 </html>
