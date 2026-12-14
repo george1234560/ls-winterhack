@@ -11,3 +11,6 @@ brand/
 *.csv
 private/
 *.zip
+
+# Club site: offline until launch. Remove this line to publish it again
+club/
